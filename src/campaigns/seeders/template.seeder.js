@@ -1,0 +1,1406 @@
+import rollbar from "../../common/utils/rollbar.js";
+import Template from "../models/templates.models.js";
+
+const newTemplates = [
+  {
+    id: 0,
+    title: "Sales",
+    category: [
+      {
+        id: 0,
+        categoryTitle: "Book Meeting",
+        templates: [
+          {
+            id: 0,
+            subject: "Regarding Our Services",
+            type: "Sales",
+            body: `<p>Hello {{firstName}},<br><br>Working with professionals in your industry or position, a common obstacle is {{specificKeyIssue}}. <br><br>Throughout the year, we have aided several organizations in attaining their objectives, resulting in notable enhancements in operations, revenue growth, and productivity. <br><br>Should you face similar challenges, I would be delighted to explore suitable strategies with you.<br><br>Kind regards,<br><br>{{senderName}}</p>`,
+          },
+          {
+            id: 1,
+            subject: "Request for Meeting",
+            type: "Sales",
+            body: `<p>Greetings {{firstName}},<br><br>I am {{senderName}} from {{companyName}}.<br><br>We specialize in providing targeted support to [industry] in [specific solution].<br><br>I'm keen to understand how {{companyName}} handles [things your company handles] and would like to discuss how our insights and experience could be beneficial.<br><br>Would it be possible to have a conversation at [time options] to explore this further?<br><br>Best regards,<br><br>{{senderName}}</p>`,
+          },
+          {
+            id: 2,
+            subject: "Assistance for [specific challenge]",
+            type: "Sales",
+            body: `<p>Hi {{firstName}},<br><br>Are you facing challenges with [specific challenge]? Please provide more details about the challenge.<br><br>At [your company], we've effectively helped businesses overcome this challenge with [description of your product/service].<br><br>Would you like to discuss how we might be able to help you?<br><br>Kind regards,<br><br>{{senderName}}</p>`,
+          },
+          {
+            id: 3,
+            subject: "Cancellation Flow Improvement",
+            type: "Sales",
+            body: `<p>Hey {{firstName}},<br><br>Exciting news! ProsperStack, a cancellation flow tool, is revolutionizing churn reduction.<br><br>Explore its potential in this brief video showcasing how it can transform cancellation processes.<br><br>[view video]<br><br>How about a 15-minute discussion to enhance your cancellation strategy?<br><br>[meeting link]<br><br>Best,<br><br>{{senderName}}</p>`,
+          },
+          {
+            id: 4,
+            subject: "Sales Team Goals",
+            type: "Sales",
+            body: `<p>Hello {{firstName}},<br><br>Did you know that an average business representative [insert statistic]? How is your team reaching its objectives?<br><br>{{Your company's distinctive advantage}}.<br><br>Seeking to elevate your team's effectiveness as our valued clients [client's name] have? A concise conversation this week might be the first step.<br><br>Best wishes,<br>{{senderName}}</p>`,
+          },
+          {
+            id: 5,
+            subject: "Potential Collaboration",
+            type: "Sales",
+            body: `<p>Hi {{firstName}},<br><br>Impressed by your work at {{companyName}}, I wonder if you could use help with [pain point]? Our tool, [your tool], simplifies customer payment management.<br><br>Can we discuss this in a 15-minute chat this week?<br><br>Thank you,<br><br>{{senderName}}</p>`,
+          },
+          {
+            id: 6,
+            subject: "Industry Insights",
+            type: "Sales",
+            body: `<p>Hello {{firstName}},<br><br>I recently discovered a fascinating development in the {{recipientIndustry}} sector, which I believe could greatly benefit your role as a [[position]].<br><br>Given the ever-changing landscape in the {{recipientIndustry}}, our team has played a vital role in assisting organizations within {{region}} to achieve exceptional results in terms of {{result}}. Our flagship product, {{productName}}, has been at the forefront of these transformative advancements.<br><br>I am keen on sharing insights and exploring how our solutions can complement your ongoing projects and strategies. Would it be possible to arrange a brief discussion on Friday morning to delve into potential areas of collaboration?<br><br>I look forward to hearing from you.<br><br>Best regards,<br>{{senderName}}<br>{{signature}}</p>`,
+          },
+          {
+            id: 7,
+            subject: "Assistance with [problem]",
+            type: "Sales",
+            body: `<p>Hello {{firstName}},<br><br>I'm {{senderName}}, a [[role]] at {{companyName}}. We specialize in [one-sentence pitch]. Given your role at {{companyName}}, I thought it might be beneficial to explore how our services could align with your current initiatives.<br><br>Would [time and date] work for a brief discussion? I believe we can uncover some interesting possibilities for {{companyName}}.<br><br>P.S. I've also been in touch with [relevant persons] to understand your team's needs better. Eager to explore how we can contribute to [positive result] at {{companyName}}.<br><br>Best regards,<br>{{senderName}}</p>`,
+          },
+          {
+            id: 8,
+            subject: "Connection via [colleague's name]",
+            type: "Sales",
+            body: `<p>Hello {{firstName}},<br><br>I came across your work with {{colleague's_name}} and noticed the positive impact {{your_company}} has had in {{improvement_area}}. <br><br>Curious about what {{your_company}} could bring to your team?<br><br>I invite you to join me for a virtual tour and a conversation about resources that may align with your current objectives. Should this be of interest to you, you're welcome to select a suitable time from my calendar: [calendar_link].<br><br>Eager to explore the possibilities with you.<br><br>Best,<br>{{sender_name}}</p>`,
+          },
+          {
+            id: 9,
+            subject: "New Client Acquisition Strategy",
+            type: "Sales",
+            body: `<p>Hello {{firstName}},<br><br>I'm intrigued by the strategies employed at {{companyName}} for client engagement and development.<br><br>At Belkins, our expertise lies in orchestrating initial client interactions, from identifying potential leads to coordinating meetings.<br><br>For insights into our methodology and feedback from our partners, I invite you to review our resources:<br><br>- [Case studies link]<br>- [Clutch testimonials link]<br>- [Additional case studies link]<br><br>Would next Tuesday be a suitable time for a Zoom discussion to explore how our services could align with the goals of your team at {{companyName}}?<br><br>Looking forward to the possibility of working together.<br><br>Best regards,<br>{{senderName}}</p>`,
+          },
+          {
+            id: 10,
+            subject: "MQL Targets Query",
+            type: "Sales",
+            body: `<p>Hello {{firstName}},<br><br>In an environment where a substantial part of your budget is likely dedicated to generating qualified leads, ensuring MQL targets are met is vital. How is {{companyName}} performing in this aspect?<br><br>Stat-ex's application is tailored to enhance your team's operational flow, integrating crucial steps into one platform while ensuring compatibility with Treetech.<br><br>Would next week be suitable for a discussion about advancing your strategies in generating quality leads?<br><br>Best regards,<br>{{senderName}}</p>`,
+          },
+          {
+            id: 11,
+            subject: "Quick Wins for {{companyName}}",
+            type: "Sales",
+            body: `<p>Hi {{firstName}},<br><br>Interested in achieving [benefit of your product] more efficiently?<br><br>I'm [your role] at [your company], and I'd like to share some tips that could help {{companyName}} secure quick gains in [specific area].<br><br>[Tip 1]<br><br>[Tip 2]<br><br>Should you encounter challenges with these strategies, our team at [your company] is ready to assist. How about a quick chat next week?<br><br>Best,<br><br>{{senderName}}</p>`,
+          },
+          {
+            id: 12,
+            subject: "Website Traffic Optimization",
+            type: "Sales",
+            body: `<p>Hello {{firstName}},<br><br>A common concern among businesses is effectively utilizing their online presence. Does {{companyName}} face hurdles in this area?<br><br>Recently, our team utilized our tools to achieve a positive outcome, leading to a specific result. I believe similar results can be achieved for {{companyName}}.<br><br>I've got some strategies in mind that could be beneficial.<br><br>Would you be available for a discussion this week to delve into these ideas?<br><br>Best regards,<br><br>{{senderName}}</p>`,
+          },
+          {
+            id: 13,
+            subject: "Handling Google Penalties",
+            type: "Sales",
+            body: `<p>Hello {{firstName}},<br><br>Adapting to Google's latest updates and penalties is often a complex task.<br><br>Our {{service}} provides an efficient approach, enabling you to {{resolve issue}} while avoiding the downsides associated with traditional methods.<br><br>We have assisted companies like {{company name}} in attaining {{positive results}}.<br><br>Would you be available for a brief discussion this week?<br><br>Best regards,<br><br>{{senderName}}</p>`,
+          },
+          {
+            id: 14,
+            subject: "[Your Company] + [Value Delivery]",
+            type: "Sales",
+            body: `<p>Hello {{firstName}},<br><br>Think about the frequency of attention personal emails receive versus text notifications. Text messaging stands out as an impactful way of communication.<br><br>I observed that {{companyName}} currently doesn't utilize SMS alongside its online outreach efforts. I'd like to discuss how {{signature}} can seamlessly integrate this into your existing strategies.<br><br>We have experience in successfully merging these communication channels for others.<br><br>Could you let me know a convenient time for a conversation?<br><br>Best regards,<br>{{senderName}}</p>`,
+          },
+          {
+            id: 15,
+            subject: "Introduction and KPI Improvement",
+            type: "Sales",
+            body: `<p>Hi {{firstName}},<br><br>I'm {{senderName}} from {{senderCompany}}, specializing in [customer-facing USP]. I noticed your connection with [context, e.g., a LinkedIn connection].<br><br>I believe we can significantly enhance {{companyName}}'s [relevant KPIs].<br><br>Additionally, I admire [something positive about the company].<br><br>Could we talk on [date and time] about strategies for [your expertise area]?<br><br>Looking forward to sharing some impactful ideas.<br><br>Thank you,<br>{{senderName}}</p>`,
+          },
+          {
+            id: 16,
+            subject: "SEO Ranking Improvement Tips",
+            type: "Sales",
+            body: `<p>Hello {{firstName}},<br><br>I discovered your profile through [your platform] and noticed your achievements in Google rankings. As an [expert/job role] at [your company], I have a couple of suggestions that could further boost your ranking:<br><br>[Tip 1]<br><br>[Tip 2]<br><br>There's an additional tip I'd like to share, pending your feedback on these first.<br><br>Best wishes,<br><br>{{senderName}}</p>`,
+          },
+          {
+            id: 17,
+            subject: "Illuminate Your Energy Savings",
+            type: "Sales",
+            body: `<p>Hi {{firstName}},<br><br>Wondering who's in charge of lighting and energy management at {{companyName}}? I'm {{senderName}}, [[position]] at {{companyName}}, a Nashville-based firm specializing in energy efficiency and clean energy solutions. Our goal is to help clients like you slash utility bills by 10-50 percent through our "Total Energy" approach. Does your company have a "Total E" strategy in place?<br><br>Have you considered switching to LED lighting? What portion of your budget goes to HVAC? Imagine reducing that by up to 50 percent. We've enabled many clients to achieve these savings.<br><br>I'd love to discuss your company's energy goals. Could we set up a brief chat?<br><br>Thanks for connecting me to the right person.<br><br>Best,<br><br>{{senderName}}</p>`,
+          },
+          {
+            id: 18,
+            subject: "Ease Your Stress with Our Solution",
+            type: "Sales",
+            body: `<p>Hi {{firstName}},<br><br>Managing {{problem your company solves}} can often be challenging. At {{companyName}}, we have a unique approach that turns this stress into noteworthy outcomes. To give you an idea, consider this example from one of our clients:<br><br>{{customer testimonial}}<br><br>Interested in experiencing {{benefit of your product}} for your team? I'm available next week for a detailed discussion to explore further.<br><br>Best,<br><br>{{senderName}}<br><br>Email Variables:<br>- {{signature}}<br>- {{senderName}}</p>`,
+          },
+          {
+            id: 19,
+            subject: "Unlock Your Business Growth",
+            type: "Sales",
+            body: `<p>Hey {{firstName}},<br><br>I recently came across your work &ndash; very impressive! I noticed an area in your business where {{product/service}} could contribute to further growth. At my company, we focus on aiding professionals like you to achieve {{goal}}.<br><br>Would you be interested in a 15-minute conversation to discuss potential growth avenues for your business? Below are some available time slots:<br><br>{{Date &amp; Time options}}<br><br>Keep up the impressive work!<br><br>Cheers,<br>{{senderName}}<br>{{signature}}</p>`,
+          },
+          {
+            id: 20,
+            subject: "Maximize Your [Product Domain] Strategy",
+            type: "Sales",
+            body: `<p>Hi {{firstName}},<br><br>Are you interested in upgrading your {{product domain}} strategy this quarter?<br><br>At {{companyName}}, we partner with businesses in {{recipient&rsquo;s region}} to enhance {{department which uses your product}} processes, with a key focus on automation and user-friendliness.<br><br>Our track record includes successfully assisting companies such as {{customer list}} in optimizing their tools and boosting operational efficiency.<br><br>Would you be willing to have a brief 5-10 minute discussion to explore possibilities?<br><br>Best regards,<br><br>{{senderName}}</p>`,
+          },
+          {
+            id: 21,
+            subject: "Celebrate Your New Role",
+            type: "Sales",
+            body: `<p>Hi {{firstName}},<br><br>Big congrats on becoming [[position]] at {{companyName}}!<br><br>At {{companyName}}, we specialize in solving {{pain point}} for industries like yours.<br><br>I've noticed a couple of areas where we could help. Let's chat for 15 minutes on {{date}} to explore this.<br><br>Looking forward to it,<br><br>{{senderName}}</p>`,
+          },
+          {
+            id: 22,
+            subject: "Explore Alternatives to [[competitor]]",
+            type: "Sales",
+            body: `<p>Hello {{firstName}},<br><br>I noticed that you're currently utilizing {{competitor}} at {{companyName}}. As a representative of {{your_company}}, I'm interested in your experience: are you completely content with their service?<br><br>Our offering deals with {{problem}} in a distinctive way, providing {{product_feature}} that many find appealing for {{reason}}.<br><br>Would you be willing to discuss this further?<br><br>Thanks,<br><br>{{senderName}}</p>`,
+          },
+          {
+            id: 23,
+            subject: "Let's Reconnect, {{firstName}}",
+            type: "Sales",
+            body: `<p>Hi {{firstName}},<br><br>I noticed you were [[trigger for contact]] and wanted to reach out.<br><br>I believe [[your company]] can assist {{companyName}} in achieving [[relevant KPI]]. How about a brief chat?<br><br>You can find my calendar for a convenient time: [[calendar link]]<br><br>Thanks,<br><br>{{senderName}}</p>`,
+          },
+          {
+            id: 24,
+            subject: "Optimize Your Product Sampling",
+            type: "Sales",
+            body: `<p>Hey {{firstName}},<br><br>Ever wondered how efficient your product sampling is?<br><br>We at {{companyName}} have devised a targeted digital sampling approach to boost customer experience and provide valuable analytics for your strategy.<br><br>How about a demo on {{time}}? Or let me know a suitable time.<br><br>Kind regards,<br><br>{{senderName}}</p>`,
+          },
+          {
+            id: 25,
+            subject: "Transform with [[competitor's]] Insights",
+            type: "Sales",
+            body: `<p>Hi {{firstName}},<br><br>As [[position]] of {{companyName}}, you're bombarded with emails. I'll keep it brief.<br><br>I specialize in transitioning companies from {{competitor's name}} to {{companyName}}, offering [[benefit]]. We've successfully onboarded numerous clients in {{industry sector}}.<br><br>Interested in a 15-minute chat on Friday?<br><br>Best,<br><br>{{senderName}}<br>{{signature}}</p>`,
+          },
+          {
+            id: 26,
+            subject: "Coffee at SaaStr with Folderly",
+            type: "Sales",
+            body: `<p>Hi {{firstName}},<br><br>Saw you at SaaStr and thought we might catch up again.<br><br>Folderly can boost your email deliverability. I'll be there with @Brian Hicks, ready to explore how we can benefit your business over coffee.<br><br>Best,<br><br>{{senderName}}<br><br>Regards Message:<br><br>{{signature}}</p>`,
+          },
+          {
+            id: 27,
+            subject: "Enhancing Customer Acquisition Strategies",
+            type: "Sales",
+            body: `<p>Hey {{firstName}},<br><br>Curious about your customer acquisition methods in {{lead's industry}}? Is ranking in Google or {{specific pain point}} a challenge at {{companyName}}? Let's discuss this briefly. I have insights and tactics that could be a game changer.<br><br>Best,<br>{{senderName}}</p>`,
+          },
+          {
+            id: 28,
+            subject: "Real-time Feedback Solutions for Telecom",
+            type: "Sales",
+            body: `<p>Hey {{firstName}},<br><br>I'm from {{companyName}}, specializing in enhancing service experiences in telecom through real-time customer feedback.<br><br>Noticed some opportunities on the {{website}}. Keen for a 15-minute discussion this week?<br><br>Looking forward,<br><br>{{senderName}}<br><br>Regards,<br><br>{{senderName}}</p>`,
+          },
+          {
+            id: 29,
+            subject: "Discussing [[current process]] at {{companyName}}",
+            type: "Sales",
+            body: `<p>Hi {{firstName}},<br><br>As the [[position]], you're the go-to for {{companyName}}'s [[department_name]] processes.<br><br>We've aided companies like [[existing_customer]] in improving [[pain_point]].<br><br>I have a few ideas that could benefit your process. Let's talk for 15 mins on [[date]]?<br><br>Best,<br><br>{{senderName}}</p>`,
+          },
+          {
+            id: 30,
+            subject: "Beyonce-Level Sales Tools for Your Team",
+            type: "Sales",
+            body: `<p>Hey {{firstName}},<br><br>Your Beyonce fandom on Twitter caught my eye.<br><br>Just like Beyonce's team supports her, Yesware can empower your team with email tracking and more.<br><br>Interested in a brief chat to elevate your team to Queen B's level?<br><br>Best,<br><br>{{senderName}}</p>`,
+          },
+          {
+            id: 31,
+            subject: "Enhance [[process]] at {{companyName}}",
+            type: "Sales",
+            body: `<p>Hi {{firstName}},<br><br>I noticed that as [[position]], you'd have insights into {{companyName}}'s processes for [[which department]].<br><br>Like our work with [[existing customer]], we can assist in addressing your [[biggest challenge]].<br><br>Let's discuss this for 15 mins this week.<br><br>Regards,<br>{{senderName}}</p>`,
+          },
+          {
+            id: 32,
+            subject: "Ready to Tackle [[problem]]?",
+            type: "Sales",
+            body: `<p>Hi {{firstName}},<br><br>I'm [[name]] from {{companyName}}, aiding companies like yours in the [[industry]].<br><br>We're different from other [[niche companies]]. Let's have a quick chat about [[topic]].<br><br>Cheers,<br><br>{{senderName}}</p>`,
+          },
+          {
+            id: 33,
+            subject: "Boosting Leads with Educational Content",
+            type: "Sales",
+            body: `<p>Hi {{firstName}},<br><br>Ever used educational content to attract clients?<br><br>[[Case study business]] saw [[positive_result]] using our strategy.<br><br>Let's talk for 15 minutes this week to explore how this could work for your company.<br><br>Best,<br><br>{{senderName}}</p>`,
+          },
+        ],
+      },
+      {
+        id: 1,
+        categoryTitle: "Prospecting",
+        templates: [
+          {
+            id: 0,
+            subject: "Streamline Your Bookkeeping",
+            type: "Sales",
+            body: `<p>Hi {{firstName}},<br><br>How's the bookkeeping going at {{companyName}}? I've got some exciting updates to our software that might address your bookkeeping pain points. Are you interested in a quick discussion or demo? I'm available to help.<br><br>Best,<br><br>{{senderName}}</p>`,
+          },
+          {
+            id: 1,
+            subject: "Finding the Right Connection",
+            type: "Sales",
+            body: `<p>Hi {{firstName}},<br><br>I&rsquo;m with a company specializing in {{describe your company&rsquo;s products or services}}. Given your role at {{companyName}}, I believe there's potential for a fit. Our {{specific product or service}} has been making waves, and it could be of immediate value to your organization. Could you connect me with the right person to discuss this further?<br><br>Best,<br><br>{{senderName}}</p>`,
+          },
+          {
+            id: 2,
+            subject: "Email Marketing Strategy Inquiry",
+            type: "Sales",
+            body: `<p>Hey {{firstName}},<br><br>I am {{senderName}}. We assist businesses in growing their email lists. Who's the go-to person for at {{companyName}}?<br><br>Best,<br><br>{{senderName}}<br>{{signature}}</p>`,
+          },
+          {
+            id: 3,
+            subject: "Two Questions About Automation",
+            type: "Sales",
+            body: `<p>Hey {{firstName}},<br><br>Curious about {{companyName}}'s approach to payment automation and its impact on churn. Can I share how our innovative approach could boost recovery by 20 percent or more?<br><br>Best,<br><br>{{senderName}}</p>`,
+          },
+          {
+            id: 4,
+            subject: "Maximizing Email Marketing Efficiency",
+            type: "Sales",
+            body: `<p>Hey {{firstName}},<br><br>As a marketer, facing the ever-changing digital landscape is challenging. I've reviewed your email sequences and have some suggestions that could enhance clickthroughs and revenue. Interested?<br><br>Best,<br><br>{{senderName}}</p>`,
+          },
+          {
+            id: 5,
+            subject: "Innovative Strategy Proposal",
+            type: "Sales",
+            body: `<p>Hi {{firstName}},<br><br>{{iceBreaker}}<br><br>Curious if you're interested in the strategy we implemented for [[Client]], yielding significant revenue growth. It could be a game changer for {{companyName}}. Interested in learning more?<br><br>Best,<br>{{senderName}}</p>`,
+          },
+          {
+            id: 6,
+            subject: "Addressing Industry Challenges",
+            type: "Sales",
+            body: `<p>Hi {{firstName}},<br><br>Working with the {{industry}}, I've noticed {{pain point}} is a major challenge. Thought this {{content}} explaining {{pain point}} could be useful. Interested in a discussion about how we've helped similar companies?<br><br>Kind regards,<br>{{senderName}}</p>`,
+          },
+          {
+            id: 7,
+            subject: "Shopify Launch Congrats",
+            type: "Sales",
+            body: `<p>Hey {{firstName}},<br><br>Congrats on launching {{companyName}} on Shopify! I've got a guide on optimizing Shopify SEO covering topics like {{topic}}. Interested in a read to boost your site's long-term growth?<br><br>Best,<br><br>{{senderName}}</p>`,
+          },
+          {
+            id: 8,
+            subject: "Marketing Strategies for the Year Ahead",
+            type: "Sales",
+            body: `<p>Hi {{firstName}},<br><br>As we gear up for the year ahead, our team is prioritizing effectively. I've compiled a few articles that might resonate with you:<br><br>- Lead Nurturing Strategies<br>- Small Team, Big Growth<br>- Achieving Goals<br><br>How are you planning to leverage social media this year, {{firstName}}?<br><br>Thanks!<br><br>{{senderName}}</p>`,
+          },
+          {
+            id: 9,
+            subject: "Bookkeeping Software Free Trial",
+            type: "Sales",
+            body: `<p>Hi {{firstName}},<br><br>I saw your query about bookkeeping software. Investing in the right tool, considering {{requirement criteria}}, is crucial for startups. Our software allows you to explore its capabilities. Interested?<br><br>Best regards,<br><br>{{senderName}}</p>`,
+          },
+          {
+            id: 10,
+            subject: "Subscription Retention Service",
+            type: "Sales",
+            body: `<p>Hey {{firstName}},<br><br>I wanted to introduce you to {{companyName}}, a leader in recovering failed payments and optimizing subscription retention. Take a look at this video to see how it can improve your subscription retention: [Video Link]<br><br>Looking forward to getting started!<br><br>{{senderName}}</p>`,
+          },
+          {
+            id: 11,
+            subject: "Partnership Offer",
+            type: "Sales",
+            body: `<p>Hey {{firstName}},<br><br>Become a partner with us to drive revenue and growth. Register and promote our innovative product, [Product Name], which provides a range of solutions for digitizing and automating processes.<br><br>Join us in introducing your clients to [Business Niche] and addressing [Pain Point]. See you there!"<br><br>Best,<br><br>{{senderName}}</p>`,
+          },
+          {
+            id: 12,
+            subject: "Product Sneak Peek",
+            type: "Sales",
+            body: `<p>Hi {{firstName}},<br><br>I wanted to share an exciting sneak peek of our product, [Product Name]. This product will revolutionize [Benefit]. Take a quick inside look: [Screenshot/GIF Link].<br><br>Once you see what [Product Name] can do, you'll appreciate the difference from [Current Process]. Find the details inside [Product Name].<br><br>Best regards,<br><br>{{senderName}}</p>`,
+          },
+          {
+            id: 13,
+            subject: "Remote CG & VFX Teams",
+            type: "Sales",
+            body: `<p><br>Hello {{firstName}},<br><br>Would you consider working with remote CG &amp; VFX teams? Our remote Strike Teams, led by industry veterans, can deploy quickly and adapt to your needs. Say goodbye to time zone and language barriers!<br><br>They cover disciplines like Previs, Animation, Look Dev, and more. Let me know if this interests you.<br><br>Cheers,<br><br>{{senderName}}</p>`,
+          },
+          {
+            id: 14,
+            subject: "Intro from Justin",
+            type: "Sales",
+            body: `<p>Hello {{firstName}},<br><br>I'm {{senderName}}, a software engineer who built {{website}}, an advertising platform that provides an economical way to promote your company and services like Success.ai. Join us for less than the expense of lunch!<br><br>Let's chat if you have any questions or want to learn more.<br><br>Enjoy the day!<br><br>{{senderName}}</p>`,
+          },
+          {
+            id: 15,
+            subject: "Embedding Videos in Blogs",
+            type: "Sales",
+            body: `<p>Hello {{firstName}},<br><br>I noticed your excellent blogs on Success.ai. Consider adding videos to enhance engagement. I'm Abi, owner of Voices by Abi, offering Blog to Video services.<br><br>I can provide videos I created for other companies. Let me know if you're interested!<br><br>Regards,<br><br>{{senderName}}</p>`,
+          },
+          {
+            id: 16,
+            subject: "SEO Opportunity",
+            type: "Sales",
+            body: `<p>Hi {{firstName}},<br><br>Your website isn't on Google's first page, despite relevant keywords. Let us help you improve SEO and enhance your online presence.<br><br>Interested? Reply for a website audit report.<br><br>Best regards,<br><br>{{senderName}}</p>`,
+          },
+          {
+            id: 17,
+            subject: "Interest in MQL Generation",
+            type: "Sales",
+            body: `<p>Hi {{firstName}},<br><br>I'm impressed by your LinkedIn cover photo! Let's talk about how we can help you generate more MQLs, like we did for companies in your space.<br><br>Can we discuss your goals in the near future?<br><br>Regards,<br><br>{{senderName}}</p>`,
+          },
+          {
+            id: 18,
+            subject: "Video Content Collaboration",
+            type: "Sales",
+            body: `<p>Hi {{firstName}},<br><br>I'm a fan of your company and noticed the potential for video content. We specialize in B2B video content creation. Let's explore a collaboration for animated videos.<br><br>Looking forward to hearing from you.<br><br>Regards,<br>{{senderName}}</p>`,
+          },
+          {
+            id: 19,
+            subject: "Addressing Pain Points",
+            type: "Sales",
+            body: `<p>Hi {{firstName}},<br><br>I've reviewed your company profile and noticed common pain points in your industry. Let's discuss how we can address these challenges and improve your processes.<br><br>Share the contact responsible for this area.<br><br>Regards,<br><br>{{senderName}}</p>`,
+          },
+          {
+            id: 20,
+            subject: "Ebook Improvement Suggestion",
+            type: "Sales",
+            body: `<p>Hey {{firstName}},<br><br>I loved your blog article and ebook on [[Topic]]. Consider adding a link on the blog to promote the ebook. See how: [[Link]].<br><br>Let me know your thoughts.<br><br>{{senderName}}</p>`,
+          },
+          {
+            id: 21,
+            subject: "Resource Sharing",
+            type: "Sales",
+            body: `<p>Hi {{firstName}},<br><br>I thought you might find this article on [Topic] interesting. It could help with your [Prospect's Specific Need]. You can read it through this link: [URL].<br><br>Let's chat if you want to explore further.<br><br>Best regards,<br>{{senderName}}</p>`,
+          },
+          {
+            id: 22,
+            subject: "Business Growth Idea",
+            type: "Sales",
+            body: `<p>Hello {{firstName}},<br><br>I have an idea that can assist you in acquiring additional customers rapidly. Let's schedule a 10-minute discussion to explore further.<br><br>What time works best?<br><br>{{senderName}}</p>`,
+          },
+          {
+            id: 23,
+            subject: "Content Promotion Offer",
+            type: "Sales",
+            body: `<p>Hi {{firstName}},<br><br>We specialize in content promotion for B2B SaaS companies. Noticed areas of improvement for {{companyName}}. Can I send you a 5-minute video highlighting these?<br><br>Thanks,<br><br>{{senderName}}</p>`,
+          },
+          {
+            id: 24,
+            subject: "Product Benefits Discussion",
+            type: "Sales",
+            body: `Hi {{firstName}},<br><br>I work with {{companyName}}. I'd like to connect with the person in charge of [[Relevant Department]] to discuss how our product, [[Your Product Name]], can benefit {{companyName}}. Some key features include: [[Feature 1]], [[Feature 2]], [[Feature 3]].<br><br>Looking forward to hearing from you.<br><br>Thanks,<br><br>{{senderName}}</p>`,
+          },
+          {
+            id: 25,
+            subject: "Compliment on CRO Posts",
+            type: "Sales",
+            body: `Hey {{firstName}},<br><br>I've seen your excellent posts on conversion optimization. Two that caught my eye: [Link 1], [Link 2]. Would you like to discuss at Sumo?<br><br>Cheers,<br><br>{{senderName}}</p>`,
+          },
+          {
+            id: 26,
+            subject: "Website Error Alert",
+            type: "Sales",
+            body: `<p>Hey {{firstName}},<br><br>I noticed a simple error on your website while browsing your [Product/Service]. I can write it up for your web team. Let me know if you'd like me to do so.<br><br>Regards,<br>{{senderName}}</p>`,
+          },
+          {
+            id: 27,
+            subject: "Content Resources for Pain Point",
+            type: "Sales",
+            body: `<p>Hi {{firstName}},<br><br>I've gathered some blog posts that could be helpful in addressing [Prospect's Pain Point]. Take a look when you have a moment:<br><br>1. [Resource 1]<br>2. [Resource 2]<br>3. [Resource 3]<br>4. [Resource 4]<br><br>Let me know your thoughts.<br><br>Best regards,<br><br>{{senderName}}</p>`,
+          },
+        ]
+      },
+      {
+        id: 2,
+        categoryTitle: "Local Marketing Services",
+        templates: [
+          {
+            id: 0,
+            subject: "About the Broken Link on Your Homepage",
+            type: "Sales",
+            body: `<p>Hello {{firstName}},<br><br>I recently visited your homepage and noticed a malfunctioning link to [referenceLink]. It's important to fix this to maintain smooth visitor navigation. Additionally, I've identified several optimization opportunities for your homepage. I've prepared a quick video with 10 actionable tips. Let me know if you find these suggestions helpful!<br><br>Best regards,<br><br>{{senderName}}</p>`,
+          },
+          {
+            id: 1,
+            subject: "Optimize Your Google Ads Strategy",
+            type: "Sales",
+            body: `<p>Hey {{firstName}},<br><br>I came across your Google Ads and conducted a comparison with a similar business in your sector. There are noticeable gaps in their ad strategies that you could capitalize on. I specialize in enhancing SaaS company ads for better ROI. I've compiled a SaaS CheatSheet for Google Ads that could be a game-changer. Would you like me to send it?<br><br>Cheers,<br><br>{{senderName}}</p>`,
+          },
+          {
+            id: 2,
+            subject: "Secure Your Local Business's Online Presence",
+            type: "Sales",
+            body: `<p>Hi {{firstName}},<br><br>Your competition is ramping up their efforts in Google's local search results. I have a complimentary quiz that can guide you in generating consistent results from Google and staying ahead of local competitors. It's a straightforward tool. May I send it your way?<br><br>Regards,<br>{{senderName}}</p>`,
+          },
+          {
+            id: 3,
+            subject: "Transform Competitors' Negative Reviews into Your Advantage",
+            type: "Sales",
+            body: `<p>Hello {{firstName}},<br><br>A recent negative review about a competitor presents a potential benefit to your business. I can guide you in converting their negative publicity into positive outcomes, potentially increasing your business by 50 percent. Let's discuss how this can be achieved.<br><br>Best,<br><br>{{senderName}}</p>`,
+          },
+          {
+            id: 4,
+            subject: "Navigating Post-COVID Financial Recovery",
+            type: "Sales",
+            body: `<p>Hi {{firstName}},<br><br>The downturn caused by recent events affects many, but it also opens opportunities, especially in the advisory sectors. I have insights on leveraging Google and Google Maps to attract more leads. Let's explore how your firm can emerge stronger from this situation.<br><br>Regards,<br><br>{{senderName}}</p>`,
+          },
+          {
+            id: 5,
+            subject: "Generate More Leads by Learning from Competitors",
+            type: "Sales",
+            body: `<p>Hi {{firstName}},<br><br>Your competitor is ahead in content creation, but you can still improve. I can provide an audit that will empower you to leverage their strategies effectively. Interested in boosting your lead generation?<br><br>Cheers,<br>{{senderName}}</p>`,
+          },
+          {
+            id: 6,
+            subject: "Post-Pandemic Recovery Strategies for Your Restaurant",
+            type: "Sales",
+            body: `<p>Hello {{firstName}},<br><br>There are specific strategies and tools that can help your restaurant bounce back from the crisis. I have a plan that could attract more customers to your business in just a few weeks. Interested in learning more about this results-based approach?<br><br>Best regards,<br><br>{{senderName}}</p>`,
+          },
+          {
+            id: 7,
+            subject: "Five Website Modifications for Increased Revenue",
+            type: "Sales",
+            body: `<p>Hi {{firstName}},<br><br>I noticed your competitor's recent changes in their online strategy. I have five specific website modifications that could significantly improve your online presence. These modifications are tried and tested hacks with predictable positive outcomes. Would you be interested in discussing these modifications in detail?<br><br>Regards,<br>{{senderName}}</p>`,
+          },
+          {
+            id: 8,
+            subject: "Growth Strategies for Real Estate Firms During a Pandemic",
+            type: "Sales",
+            body: `<p>Hello {{firstName}},<br><br>The real estate market is challenging, but there are effective strategies to overcome these hurdles. I can provide you with tools to increase customer engagement and business significantly. Let's discuss how to make your firm stand out during these times.<br><br>Best,<br><br>{{senderName}}</p>`,
+          },
+          {
+            id: 9,
+            subject: "Maximize Lead Generation in Home Renovation and Upgrades",
+            type: "Sales",
+            body: `<p>Hi {{firstName}},<br><br>The current economic climate has shifted consumer focus to home renovations. While competition is increasing, I have strategies that could triple your lead generation. Interested in a report outlining these approaches?<br><br>Regards,<br><br>{{senderName}}</p>`,
+          },
+        ]
+      },
+      {
+        id: 3,
+        categoryTitle: "Re-engagement",
+        templates: [
+          {
+            id: 0,
+            subject: "Nice Meeting You at [Event]",
+            type: "Sales",
+            body: `<p>Hi {{firstName}},<br><br>It was chatting with you at {{event}}! Reflecting on our discussion, I'm excited to share more about Better Bookkeeping Software and its benefits for your company, particularly in [XYZ].<br><br>Features that make our platform ideal for startups like yours include:<br>- [Feature 1]<br>- [Feature 2]<br>- [Feature 3]<br><br>Can we schedule a 15-minute this week to explore how Better Bookkeeping can assist {{companyName}}?<br><br>Thank you,<br><br>{{senderName}}</p>`,
+          },
+          {
+            id: 1,
+            subject: "Post-Event Follow-Up",
+            type: "Sales",
+            body: `<p>Hi {{firstName}},<br><br>I wanted to reach out after our previous conversation. I hope you enjoyed the event as much as I did and found [speech Tom gave] particularly insightful!<br><br>After visiting your booth, I'm convinced that {{companyName}} has a significant role to play in the [industry]. As a salesperson in [business field], my goal is to support businesses like yours with [our email services].<br><br>Shall we arrange a quick discussion to talk about {{companyName}}'s current strategies and how we might enhance them?<br><br>Best,<br><br>{{senderName}}</p>`,
+          },
+          {
+            id: 2,
+            subject: "Reconnecting and Understanding Your Needs",
+            type: "Sales",
+            body: `<p>Hi {{firstName}},<br><br>It's been a while since we last connected. I recall {{companyName}} trialing [your product name] for [its function]. I'm keen to understand why you moved away from it and discuss our recent developments.<br><br>We've innovated significantly, partnering with names like [customer 1] and [customer 2]. How about a chat next week to explore these advancements? Is Monday (January 16th) at 10:00 am suitable?<br><br>Looking forward to reconnecting,<br><br>{{senderName}}</p>`,
+          },
+          {
+            id: 3,
+            subject: "Follow-Up on [Topic]",
+            type: "Sales",
+            body: `<p>Hi {{firstName}},<br><br>I noticed your interest in our product/services at {{companyName}}. Apologies for not getting back to you sooner. I'd love to offer some insights and suggestions on [topic] to help address your challenges.<br><br>Could we chat for 15 minutes on [date] at [time] to discuss this further?<br><br>Looking forward to your reply,<br><br>{{senderName}}<br><br></p>`,
+          },
+          {
+            id: 4,
+            subject: "Introducing a New Feature for [XYZ]",
+            type: "Sales",
+            body: `<p>Hi {{firstName}},<br><br>I've been thinking about our last conversation regarding [topic]. I believe our new feature at [your company name] could significantly enhance {{companyName}}'s bookkeeping capabilities.<br><br>I'm eager to share more details. Are you available for a quick chat or demo this week?<br><br>Best regards,<br><br>{{senderName}}</p>`,
+          },
+        ]
+      }
+    ],
+  },
+  {
+    id: 1,
+    title: "Follow-up",
+    category: [
+      {
+        id: 0,
+        categoryTitle: "Sales Followup",
+        templates: [
+          {
+            id: 0,
+            subject: "Following Up on My Suggestions",
+            type: "Follow-up",
+            body: `<p>Hello {{firstName}},<br><br>I hope your weekend was enjoyable. I'm eager to hear what your team thinks about the suggestions I shared. Let me know if you need further clarification or assistance.<br><br>Best regards,<br>{{senderName}}</p>`,
+          },
+          {
+            id: 1,
+            subject: "Seeking the Right Contact",
+            type: "Follow-up",
+            body: `<p>Hi {{firstName}},<br><br>I'm following up on my previous email. If you're the right person to discuss this with, I'd love to know your availability. Otherwise, could you direct me to the appropriate contact?<br><br>Appreciate your assistance,<br><br>{{senderName}}</p>`,
+          },
+          {
+            id: 2,
+            subject: "Opportunity for More Growth",
+            type: "Follow-up",
+            body: `<p>Hi {{firstName}},<br><br>I hope your week is going well. I'm circling back on my previous email about saving you time with [your offer]. Can we discuss this further in a 15-minute chat next week? I believe it could significantly benefit {{companyName}}.<br><br>Cheers,<br><br>{{senderName}}</p>`,
+          },
+          {
+            id: 3,
+            subject: "Understanding Your Priorities",
+            type: "Follow-up",
+            body: `<p>Hey {{firstName}} there,<br><br>If partnering with your company isn't a priority currently, that's completely understandable. Should you reconsider, I'm available for discussions on the [services you provide].<br><br>{{senderName}}</p>`,
+          },
+          {
+            id: 4,
+            subject: "Identifying a Better Contact",
+            type: "Follow-up",
+            body: `<p>Hey {{ firstName }},<br><br>I realize how busy things can get. If there's someone else on your team who would be more suitable for discussing our services, could you point me in their direction?<br><br>Thanks,<br><br>{{ senderName }}</p>`,
+          },
+          {
+            id: 5,
+            subject: "File Closure Confirmation",
+            type: "Follow-up",
+            body: `<p>Hi {{firstName}},<br><br>We're updating our records and noticed we haven't heard back from you. If your interest has changed, may I close your file? Alternatively, if you're still interested, what would be our next step?<br><br>Thanks for your response,<br><br>{{senderName}}</p>`,
+          },
+          {
+            id: 6,
+            subject: "Trademark Protection and Adspend Efficiency",
+            type: "Follow-up",
+            body: `<p>Dear {{firstName}},<br><br>Did you know that protecting the {{companyName}} trademark in ads isn't just about brand image but also about ad efficiency? Using BrandVerity, you can easily monitor and address trademark infringements, which benefits {{companyName}} in many ways. Let's discuss how this can be implemented effectively.<br><br>Regards,<br><br>- {{senderName}}</p>`,
+          },
+          {
+            id: 7,
+            subject: "Checking In and Offering Opportunities",
+            type: "Follow-up",
+            body: `<p>Hey {{firstName}},<br><br>Just touching base to see how things are progressing at your end. Remember, if I stumble upon opportunities fitting for {{companyName}}, you'll be the first to know. Let's catch up!<br><br>Best,<br><br>{{senderName}}</p>`,
+          },
+          {
+            id: 8,
+            subject: "Exclusive Offer for Addressing [Pains]",
+            type: "Follow-up",
+            body: `<p>Hey {{firstName}},<br><br>I know you've been facing challenges related to [Pain 1] and [Pain 2]. I wanted to share something valuable with you. We have a [Low-risk] option that's designed to specifically address these pain points and assist you in achieving your [Goals]. It's a unique way to make a positive change in your situation, and I believe it could be of significant benefit to you.<br><br>If you're interested in learning more or discussing how we can tailor this to your needs, let me know.<br><br>Best regards,<br><br>{{senderName}}</p>`,
+          },
+          {
+            id: 9,
+            subject: "Reach the MarTech Community",
+            type: "Follow-up",
+            body: `<p>Hi {{firstName}},<br><br>I'm revisiting our previous conversation about the MarTech podcast sponsorship. This could be a time for {{companyName}} to connect with a large, tech-savvy audience. Interested in a quick chat to discuss this further?<br><br>Best regards,<br><br>{{senderName}}</p>`,
+          },
+          {
+            id: 10,
+            subject: "File Follow-Up",
+            type: "Follow-up",
+            body: `<p>Hi {{firstName}},<br><br>I'm revisiting our previous correspondence. If you're not interested in proceeding, may I close your file? If you're still interested, let's discuss the next steps.<br><br>Appreciate your response.<br><br>{{senderName}}</p>`,
+          },
+          {
+            id: 11,
+            subject: "Eager to Connect on [Medium]",
+            type: "Follow-up",
+            body: `<p>Hey {{firstName}},<br><br>I've been reflecting on our last discussion about {{companyName}}'s [your medium]. I'm still very interested in connecting to discuss potential synergies. Could we find time this week for a brief chat?<br><br>Best,<br><br>{{senderName}}</p>`,
+          },
+          {
+            id: 12,
+            subject: "Your eBook and Further Assistance",
+            type: "Follow-up",
+            body: `<p>Hey {{firstName}},<br><br>I'm following up on our recent conversation. Remember to take a look at our eBook for more insights on [topic]. If you have any questions or need further guidance, I'm just an email away.<br><br>Warm regards,<br><br>{{senderName}}</p>`,
+          },
+          {
+            id: 13,
+            subject: "Insights into {{companyName}}'s Email Marketing",
+            type: "Follow-up",
+            body: `<p>Hey {{firstName}},<br><br>I've been analyzing {{companyName}}'s digital strategy and believe there's untapped potential. Companies like [list of companies] have seen substantial improvements with our guidance. Curious about my findings and suggestions?<br><br>Let's chat,<br><br>{{senderName}}</p>`,
+          },
+          {
+            id: 14,
+            subject: "Experienced Customer Story Writer Follow-Up",
+            type: "Follow-up",
+            body: `<p>Hi {{firstName}},<br><br>I'm reaching out again to discuss how my customer story writing can enhance your business goals. How about a brief 15-minute chat next week to explore this further?<br><br>Looking forward to it,<br><br>{{senderName}}</p>`,
+          },
+          {
+            id: 15,
+            subject: "Proposal Consideration Request",
+            type: "Follow-up",
+            body: `<p>Hello {{firstName}},<br><br>I hope you're doing well. I'm eager to hear if my proposal sparked interest or if you have any questions. I'm ready to provide any answers you need.<br><br>Kind regards,<br><br>{{senderName}}</p>`,
+          },
+          {
+            id: 16,
+            subject: "Offering Additional Resources",
+            type: "Follow-up",
+            body: `<p>Greetings {{firstName}},<br><br>Thanks for visiting our website and showing interest in our [content topic/product]. You'll find some additional resources that could be helpful:<br><br>- [Resource 1]<br>- [Resource 2]<br><br>Our [product/service] could be an excellent fit for achieving [specific result]. Let's discuss it further on [date and time]?<br><br>Best,<br><br>{{senderName}}</p>`,
+          },
+          {
+            id: 17,
+            subject: "Protecting Hunter's Trademark",
+            type: "Follow-up",
+            body: `<p>Dear {{firstName}},<br><br>Have you had a moment to review my previous email and video about trademark protection? With BrandVerity, you can effectively manage and eliminate competitive ads using Hunter's trademark. Let's discuss a strategy in a short meeting.<br><br>Looking forward to your response,<br><br>{{senderName}}</p>`,
+          },
+          {
+            id: 18,
+            subject: "Addressing Objections with Client Stories",
+            type: "Follow-up",
+            body: `<p>Dear {{firstName}},<br><br>Let me share a story of [clientName] who faced [problem] and achieved {{results}} with our strategy. Like you, they were initially hesitant but saw remarkable outcomes. Are you interested in a conversation about tackling {{problem}} at {{companyName}}?<br><br>Warm regards,<br><br>{{senderName}}</p>`,
+          },
+          {
+            id: 19,
+            subject: "Identifying the Relevant Person",
+            type: "Follow-up",
+            body: `<p>Hello {{firstName}},<br><br>Following up on my previous email about [subject]. If this isn't within your purview, could you point me to the right person to discuss it with?<br><br>Thanks for your assistance,<br><br>{{senderName}}</p>`,
+          },
+          {
+            id: 20,
+            subject: "Feedback Request Post Meeting",
+            type: "Follow-up",
+            body: `<p>Hey {{firstName}},<br><br>It was a pleasure meeting you at our Tech Expo presentation. I'm eager to hear any feedback you have on our product demo. Your insights are invaluable to us. You can reach out to me directly at 1800-800-0000.<br><br>Best wishes,<br><br>{{senderName}}</p>`,
+          },
+          {
+            id: 21,
+            subject: "Handling Common Objections",
+            type: "Follow-up",
+            body: `<p>But [Objection].<br><br>I hear this often when discussing my strategy. It's a valid concern, and this is how we address it [Handle objection].<br><br>Let's explore how this strategy can help {{companyName}} achieve [Goal]. How does [Timeframe] sound for a discussion?<br><br>Regards,<br><br>{{Sender Name}}<br><br>P.S. Have you tried the strategy I mentioned earlier?</p>`,
+          },
+          {
+            id: 22,
+            subject: "Final Follow-Up from {{companyName}}",
+            type: "Follow-up",
+            body: `<p>Hi {{firstName}},<br><br>This is my final follow-up about [value proposition]. If this isn't the right time, I understand and won't contact you further. Should you need assistance in the future, reach out.<br><br>Best regards,<br><br>{{senderName}}</p>`,
+          },
+          {
+            id: 23,
+            subject: "Strategy for Achieving [Results]",
+            type: "Follow-up",
+            body: `<p>Hey {{firstName}},<br><br>Let's dive into a key aspect of our strategy that can revolutionize your campaigns. This step is crucial, and I'm excited to share it with you.<br><br>[Strategy details]<br><br>Curious? This approach has worked wonders for [Client], and I'm confident it can do the same for {{companyName}}.<br><br>Eager to discuss further,<br><br>{{senderName}}</p>`,
+          },
+          {
+            id: 24,
+            subject: "Opportunity for {{companyName}} and [Your Company]",
+            type: "Follow-up",
+            body: `<p>Hey {{firstName}},<br>I've recently partnered with [AGENCY 1], [AGENCY 2], and [AGENCY 3], achieving positive results. I believe a similar collaboration could benefit {{companyName}}. Interested in more details?<br><br>Cheers,<br>{{senderName}}</p>`,
+          },
+          {
+            id: 25,
+            subject: "Continuing Conversation with a Quick Quiz",
+            type: "Follow-up",
+            body: `<p>Hi {{firstName}},<br><br>I'm following up on our recent conversation. Don't forget to explore our eBook for more insights on [topic]. If you have any questions or need further guidance, I'm just an email away.<br><br>Warm regards,<br><br>{{senderName}}</p>`,
+          },
+          {
+            id: 26,
+            subject: "Closing Follow-Up with {{companyName}}",
+            type: "Follow-up",
+            body: `<p>Hi {{firstName}},<br><br>As I wrap up my follow-ups, I'm moving {{companyName}} out of my current list. We haven't connected recently, and I respect your time and priorities. Should you wish to revisit our discussions in the future, I'm available to help.<br><br>Best wishes,<br><br>{{senderName}}</p>`,
+          },
+          {
+            id: 27,
+            subject: "Final Offer Before Parting Ways",
+            type: "Follow-up",
+            body: `<p>{{first_name}}, this is my final message about our email strategy. Before we part, take a look at this [Low-risk offer].<br><br>[Offer details]<br><br>Imagine the outcomes, {{firstName}}. Interested? Kindly respond.<br><br>{{senderName}}</p>`,
+          },
+          {
+            id: 28,
+            subject: "Providing Assistance and Resources",
+            type: "Follow-up",
+            body: `<p>Hi {{firstName}},<br><br>I'd like to assist you with your lead's goal/problem. Some resources that might be useful:<br><br>[Links/information]<br><br>Could we chat next week to discuss your projects at {{companyName}}?<br><br>Regards,<br><br>{{senderName}}</p>`,
+          },
+          {
+            id: 29,
+            subject: "Another Tip for Achieving [Results]",
+            type: "Follow-up",
+            body: `<p>Hey {{firstName}},<br><br>Another part of our strategy could be a game-changer for {{companyName}}. How it helped [client] achieve [results]:<br><br>[strategyDetails]<br><br>Any questions? I'm available to help.<br><br>Cheers,<br><br>{{senderName}}</p>`,
+          },
+          {
+            id: 30,
+            subject: "Team Support from [Your Product]",
+            type: "Follow-up",
+            body: `<p>Hi {{firstName}},<br><br>We're extending a team support on our [product/service]. This could be beneficial for {{companyName}} to meet its goals. Let's discuss this in more detail?<br><br>Sincerely,<br><br>{{signature}}</p>`,
+          },
+          {
+            id: 31,
+            subject: "Final Attempt to Connect",
+            type: "Follow-up",
+            body: `<p>Hi {{firstName}},<br><br>I'm making one final attempt to connect. Are you available for a quick conversation on [date and time]? I have some ideas to enhance [KPI] at {{companyName}}. Also, here are two resources you might find useful.<br><br>[Links]<br><br>Hoping to hear from you,<br><br>{{senderName}}</p>`,
+          },
+          {
+            id: 32,
+            subject: "Post-Meeting Recap and Next Steps",
+            type: "Follow-up",
+            body: `<p>Hey {{firstName}},<br><br>Thanks for a productive meeting. A summary of our discussion, our focus areas, and the next steps we outlined:<br><br>Discussion points<br><br>Agreed actions<br><br>Next meeting date<br><br>Looking forward to our continued collaboration.<br><br>Best,<br><br>{{senderName}}</p>`,
+          },
+        ],
+      },
+      {
+        id: 1,
+        categoryTitle: "Networking Followup",
+        templates: [
+          {
+            id: 0,
+            subject: "Follow-Up on Previous Email",
+            type: "Follow-up",
+            body: `<p>Hey {{firstName}},<br><br>Just wanted to touch base about my previous email. If you're available to chat on [dayProposed], it'd be nice to connect. Let me know what works!<br><br>Best regards,<br><br>{{senderName}}</p>`,
+          },
+          {
+            id: 1,
+            subject: "Catching Up After Some Time",
+            type: "Follow-up",
+            body: `<p>Hey {{firstName}},<br><br>It's been a while since we last connected! I noticed you've been up to some exciting ventures at {{companyName}}. How's your role as {{title}} going? Despite the busy schedule, would you be up for a catch-up session over lunch or coffee? I'd love to hear more about your experiences.<br><br>Warm regards,<br><br>{{senderName}}</p>`,
+          },
+          {
+            id: 2,
+            subject: "Post-Event Connection",
+            type: "Follow-up",
+            body: `<p>Hi {{firstName}},<br><br>Meeting you at [event name] last night was a highlight for me. Our discussion, especially about [specific aspect of the conversation], was truly engaging. I thought you might find [provide something of value] useful.<br><br>Let's keep in touch,<br><br>{{senderName}}</p>`,
+          },
+          {
+            id: 3,
+            subject: "Staying in Contact",
+            type: "Follow-up",
+            body: `<p>Hi {{firstName}},<br><br>It was an absolute delight meeting you at the RW Networking Event. Your insights into product management were incredibly enlightening. May I reach out to you in the future for advice as I navigate my career path?<br><br>Thanks once more,<br><br>{{senderName}}</p>`,
+          },
+          {
+            id: 4,
+            subject: "Congratulations and Check-In",
+            type: "Follow-up",
+            body: `<p>Hi {{firstName}},<br><br>I was [action that brought them to mind], and it made me think of you. I've noticed[{new achievement or update], which is quite impressive! How are things on your end? It seems like you're making great strides.<br><br>Best wishes,<br><br>{{senderName}}</p>`,
+          },
+          {
+            id: 5,
+            subject: "Post-Event Follow-Up",
+            type: "Follow-up",
+            body: `<p>Hi {{firstName}},<br><br>It was a pleasure meeting you at [event name]. Our conversation, particularly about [specific topic], was thought-provoking. I came across [tool/article/resource] that ties into what we discussed and thought you might find it interesting.<br><br>Looking forward to staying connected,<br><br>{{senderName}}</p>`,
+          },
+          {
+            id: 6,
+            subject: "Invitation for Coffee After Event",
+            type: "Follow-up",
+            body: `<p>Hi {{firstName}},<br><br>It was great talking with you at [event name]. Learning about [something interesting about their business] was a highlight for me. How about we continue our conversation over coffee? I'm available during [your available times], but I'm happy to adjust to your schedule. Let me know what suits you.<br><br>Best regards,<br><br>{{senderName}}</p>`,
+          },
+          {
+            id: 7,
+            subject: "Proposal to Reconnect",
+            type: "Follow-up",
+            body: `<p>Hi {{firstName}},<br><br>Time flies! I recently checked out [their recent work or site] and was impressed by [specific compliment]. I'd love to catch up and discuss [potential topic for discussion]. Maybe I can show you [something useful]? Looking forward to hearing from you.<br><br>Best regards,<br>{{senderName}}</p>`,
+          },
+        ],
+      },
+      {
+        id: 2,
+        categoryTitle: "Recruitment Followup",
+        templates: [
+          {
+            id: 0,
+            subject: "Reaching Out for Senior Engineering Position",
+            type: "Follow-up",
+            body: `<p>Hello {{firstName}},<br><br>I understand how busy schedules can be, so I wanted to follow up on my previous email. We have some senior engineering roles I believe align well with your skills. Could we schedule a brief 15-20 minute chat this week to discuss further?<br><br>Best regards,<br><br>{{signature}}</p>`,
+          },
+          {
+            id: 1,
+            subject: "Inquiry About Sales Manager Position Application",
+            type: "Follow-up",
+            body: `<p>Dear {{firstName}},<br><br>I recently applied for the manager position at {{companyName}} and wanted to reach out for an update on the selection process. Is there any additional information required from my end?<br><br>I am excited about the opportunity to contribute to {{companyName}} and look forward to the next steps.<br><br>Warm regards,<br><br>{{senderName}}</p>`,
+          },
+          {
+            id: 2,
+            subject: "Opportunity for Engineers",
+            type: "Follow-up",
+            body: `<p>Hey {{firstName}},<br><br>Given your expertise, I believe you might have missed my previous email amidst your busy schedule. Our firm is recruiting for a dynamic company, rapidly expanding and supported by top-tier investors. We think you'd be an excellent fit for an engineering role we're hiring for. Could we talk for 10-15 minutes about this? I assure you it will be worth your time.<br><br>Thanks,<br><br>{{senderName}}</p>`,
+          },
+          {
+            id: 3,
+            subject: "Final Touch Base for Tech Role",
+            type: "Follow-up",
+            body: `<p>Hi {{firstName}},<br><br>I wanted to reach out one last time. We're currently filling a promising tech role at a reputable company and thought it might align well with your career aspirations. If you're interested in learning more, a simple reply will do. I'm confident it could be an advantageous move.<br><br>Best,<br><br>{{senderName}}</p>`,
+          },
+          {
+            id: 4,
+            subject: "Software Sales Role Assistance",
+            type: "Follow-up",
+            body: `<p>Hi {{firstName}},<br><br>Recognizing how valuable your time is, I'll jump straight to the point. I noticed a Software sales role at {{companyName}}. We've recently suggested some candidates who could be a match. Would it be possible to discuss this briefly, perhaps tomorrow at 5PM? Our firm has a track record of assisting B2B software companies in [city name] to build teams.<br><br>Kind regards,<br><br>{{senderName}}</p>`,
+          },
+          {
+            id: 5,
+            subject: "Follow-Up on Previous Emails",
+            type: "Follow-up",
+            body: `<p>Hi {{firstName}},<br><br>I'm reaching out one last time in case my previous emails didn't catch your attention. Our candidates have significantly contributed to the growth of numerous B2B software companies. I'd be keen to discuss how we can replicate this at {{companyName}}. A quick reply for a brief discussion would be appreciated.<br><br>Best wishes,<br><br>{{senderName}}</p>`,
+          },
+        ],
+      },
+      {
+        id: 3,
+        categoryTitle: "SEO Followup",
+        templates: [
+          {
+            id: 0,
+            subject: "Content Cooperation Proposal",
+            type: "Follow-up",
+            body: `<p>Hello {{firstName}},<br><br>I'm following up our potential collaboration on content. I'm keen to discuss how we can work together and explore various possibilities. We can continue the conversation or arrange a discussion at your convenience.<br><br>P.S. If you're not the primary contact for this, could you kindly direct me to the appropriate person?<br><br>Best wishes,<br><br>{{senderName}}</p>`,
+          },
+          {
+            id: 1,
+            subject: "Friendly Follow-Up on Mantras Article",
+            type: "Follow-up",
+            body: `<p>Hey {{firstName}},<br><br>Just me again, hoping I'm not intruding too much. Did you have a moment to look over my email about the mantras article? I'm eager to hear your thoughts.<br><br>Best regards,<br><br>{{signature}}</p>`,
+          },
+          {
+            id: 2,
+            subject: "Inquiry About Guide Review",
+            type: "Follow-up",
+            body: `<p>Hi {{firstName}},<br><br>I hope you've had a moment to review the guide I sent you. It aligns well with your blog post [referring_page_url], and I believe it could add substantial value. If it's not within your scope, I'd appreciate any guidance on who else to contact.<br><br>Warm regards,<br>{{senderName}}</p>`,
+          },
+          {
+            id: 3,
+            subject: "Light-Hearted Check-In",
+            type: "Follow-up",
+            body: `<p>Hello {{firstName}},<br><br>I hope you're finding your 'inner peace' in these busy times! Just circling back to see if you had a moment to review my previous message. I'm looking forward to your thoughts on it.<br><br>Take care,<br><br>{{senderName}}</p>`,
+          },
+        ],
+      },
+      {
+        id: 4,
+        categoryTitle: "Marketing Followup",
+        templates: [
+          {
+            id: 0,
+            subject: "Highest Converting Content Upgrades",
+            type: "Follow-up",
+            body: `<p>Hi {{firstName}},<br><br>I'm following up on the article about [topic]. I understand your inbox might be overflowing, but I thought this could pique your interest. If [name] found value in [competitor company's] piece, I believe you'd appreciate a fresh perspective on the same topic.<br><br>Just aiming to provide something engaging, no obligations. Hope it brings a smile to your day!<br><br>Best,<br><br>{{senderName}}</p>`,
+          },
+          {
+            id: 1,
+            subject: "Attempt to Connect After Missed Call",
+            type: "Follow-up",
+            body: `<p>Hello {{first_name}},<br><br>I tried reaching out but missed you. I wanted to discuss [[brief description of the offer]]. I'll try again on [[date and time]] as your voicemail suggested, but feel to reach out at your convenience either via email or at [[cell number]].<br><br>Regards,<br><br>{{senderName}}</p>`,
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: 2,
+    title: "Recruitment",
+    category: [
+      {
+        id: 0,
+        categoryTitle: "Open Role",
+        templates: [
+          {
+            id: 0,
+            subject: "Praise for Blog Content and Recruitment Offer",
+            type: "Recruitment",
+            body: `<p>Hey {{firstName}},<br><br>I recently came across your blog on using GIFs in emails &ndash; it was an informative read! Your creative approach must be doing well at {{companyName}}. I'm currently on the lookout for innovative professionals like you for our client. Your style seems like it could really turn a 'maybe' into a 'yes.' Interested in discussing a potential position in a brief 15-minute chat this week?<br><br>Best regards,<br><br>{{senderName}}</p>`,
+          },
+          {
+            id: 1,
+            subject: "Recruitment Opportunity for Frontend Engineer",
+            type: "Recruitment",
+            body: `<p>Hi {{firstName}},<br><br>I'm leading talent acquisition at {{companyName}}, and we're seeking a skilled Frontend Engineer. Your experience at {{companyName}} and expertise in JavaScript and HTML caught my eye. This role provides the means to tackle front-end challenges and contribute to our growing startup. Key responsibilities include designing core modules and enhancing user interfaces. Could we discuss this further in a conversation this week?<br><br>Looking forward to your response,<br><br>{{senderName}}</p>`,
+          },
+          {
+            id: 2,
+            subject: "Digital Marketing Manager Role Opportunity",
+            type: "Recruitment",
+            body: `<p>Hi {{firstName}},<br><br>In just a year, we've assisted many professionals in securing their dream jobs at companies like [[successful placement companies]]. There's an exciting Digital Marketing Manager position open at a leading B2B firm in [[city]], and I think you'd be an ideal fit. How about a quick chat tomorrow at 5:00 PM to explore this opportunity?<br><br>Best,<br><br>{{senderName}}</p>`,
+          },
+          {
+            id: 3,
+            subject: "Following Up on Advertising Creative Producer Role",
+            type: "Recruitment",
+            body: `<p>Dear {{firstName}},<br><br>Happy Tuesday! It's been six months since we last talked about an Advertising Creative producer role. Time does fly! I've been keeping an eye on your portfolio and would love to reconnect. We've placed several candidates in roles at prominent companies recently. Are you available to explore some exciting opportunities at this time? It could be the start of your next big adventure.<br><br>Cheere,<br>{{signature}}</p>`,
+          },
+          {
+            id: 4,
+            subject: "Design Leadership Role Proposal",
+            type: "Recruitment",
+            body: `<p>Hey {{firstName}},<br><br>I was impressed by your Medium post on yoga's influence on your design process. Your work at {{companyName}} is truly inspiring. We're working with a startup in NYC seeking a design leader to define their roadmap. Given your unique approach, I believe you'd be an excellent fit. Can we have a chat this week about this?<br><br>Best, {{signature}}<br><br>P.S. &ndash; Loved your India trip photos! Eager to hear more about your yoga experiences.</p>`,
+          },
+          {
+            id: 5,
+            subject: "Ruby Developer with Skiing Skills Wanted",
+            type: "Recruitment",
+            body: `<p>Hi {{companyName}},<br><br>Your skiing videos on Instagram are impressive! How long have you been skiing? As a fellow enthusiast, I'd love to chat about it. I'm also recruiting Ruby developers for a client with a skiing club. They're looking for someone who can lead the front end team. Interested in discussing both skiing and the role in a call this week?<br><br>Best,<br><br>{{signature}}"</p>`,
+          },
+        ],
+      },
+      {
+        id: 1,
+        categoryTitle: "Business Development",
+        templates: [
+          {
+            id: 0,
+            subject: "Referral for Recruitment Services",
+            type: "Recruitment",
+            body: `<p>Hi {{firstName}},<br><br>I was referred to you by [[Mutual connection name]]. Recently, I successfully aided [[referral's company]] in recruiting for a position similar to the [[position]] you're hiring for at {{companyName}}. I'd love to see if I can offer you similar assistance. Let me know a convenient time for a brief discussion.<br><br>Best regards,<br><br>{{senderName}}<br><br>{{signature}}</p>`,
+          },
+          {
+            id: 1,
+            subject: "IT Talent Recruitment Offer",
+            type: "Recruitment",
+            body: `<p>Hi {{firstName}},<br><br>Hoping you're staying safe. I wanted to remind you that Kovasys continues to recruit top IT talent for our clients remotely. Could we discuss how we might assist with your IT hiring needs at {{companyName}}? What's a good time for us to chat according to your schedule?<br><br>Kind regards,<br><br>{{senderName}}<br><br>{{signature}}"</p>`,
+          },
+          {
+            id: 2,
+            subject: "Proposal for a Candidate Match",
+            type: "Recruitment",
+            body: `<p>Hi {{firstName}},<br><br>Are you on the lookout for a standout software sales leader at {{companyName}}? I'm currently representing an exceptional individual with impressive achievements, including consistently exceeding sales quotas and winning numerous awards. If you're in need of a talented software sales leader, let's discuss. How about a chat tomorrow at 3PM Eastern?<br><br>Cheers,<br><br>{{senderName}}<br><br>{{signature}}</p>`,
+          },
+          {
+            id: 3,
+            subject: "Experienced Customer Story Writer Pitch",
+            type: "Recruitment",
+            body: `<p>Hi {{firstName}},<br><br>Hope your week is going well! Kudos on the [[positive company news]] at {{companyName}}. I noticed that your website lacks [[outcome of service you're offering]], which is crucial for growth and trust-building. As an experienced expert in [[service you're offering]], I specialize in [[what you do for clients]]. For instance, [[helpful tidbit of advice]]. I've recently assisted [[similar company]] achieve [[X result]] with [[service you're offering]]. Let's schedule a 15-minute discussion next week to explore how we can collaborate.<br><br>Best wishes,<br><br>{{senderName}}</p>`,
+          },
+          {
+            id: 4,
+            subject: "Sales Recruitment Proposal",
+            type: "Recruitment",
+            body: `<p>Hi {{firstName}},<br><br>I noticed {{companyName}} is seeking a [[open job]] in [[job location]]. As specialists in sales recruitment, we've helped numerous B2B software companies build successful sales teams. Our recent placements have generated significant revenue. If you're interested in hiring top talent, we can provide vetted candidates swiftly. Are you available for a brief chat about your hiring needs tomorrow?<br><br>Regards,<br><br>{{senderName}}<br><br>{{signature}}</p>`,
+          },
+        ],
+      },
+      {
+        id: 2,
+        categoryTitle: "To Recruiter",
+        templates: [
+          {
+            id: 0,
+            subject: "Job Position Interest Based on Strategy Development",
+            type: "Recruitment",
+            body: `<p>Hey {{firstName}},<br><br>I came across the {{title}} posting on {{website}} and wanted to share a strategy I've developed, which could be a good fit for {{companyName}}. My experience at [[previous company]], where I worked on [[XYZ project or product]] using [[JS, Ruby, HTML, etc]], led to significant outcomes including [[Results, # Downloads, # Signups, etc]]. Here&rsquo;s a link to a project example: [[link]]. I&rsquo;m excited about the possibility of bringing similar results to {{companyName}} and would love to discuss this in more detail.<br><br>When would be a good time for a chat this week?<br><br>Thanks,<br><br>{{senderName}}<br>{{signature}}</p>`,
+          },
+          {
+            id: 1,
+            subject: "Director of Marketing Position Application",
+            type: "Recruitment",
+            body: `<p>Hi {{firstName}},<br><br>I recently discovered your Director of Marketing opening at Sawmill Marketing Firm (ref #8495) and am excited about the position. My extensive experience in both traditional and digital marketing aligns well with your needs. At my previous role, I led a marketing initiative that increased revenue by 30% in three months. I believe I can bring similar success to Sawmill Marketing Firm. Enclosed are my cover letter, resume, and certifications for your review. You can also reach out for any additional information.<br><br>Looking forward to the possibility of joining your team.<br><br>Sincerely, {{senderName}}</p>`,
+          },
+          {
+            id: 2,
+            subject: "Seeking Connection for Service Provision",
+            type: "Recruitment",
+            body: `<p>Hi {{firstName}},<br><br>Are you in need of a [[service provider, e.g., copywriter]] to enhance your [[services, e.g., content at company website]]? I specialize in [list of services] and hold [relevant certifications]. Here's a link to my portfolio: [[portfolio link]].<br><br>Let's connect and discuss how I can contribute to your business. I'm available for a call to explore potential collaboration.<br><br>Warm regards,<br><br>{{senderName}}</p>`,
+          },
+          {
+            id: 3,
+            subject: "Senior Marketing Executive Position Inquiry",
+            type: "Recruitment",
+            body: `<p>Dear {{firstName}},<br><br>I'm David Peterson, and I'm interested in the senior marketing executive position at your company. I was impressed to learn about your agency's recent achievements and your commitment to empathetic leadership. With a shared passion for leading successful teams, I'd appreciate the possibility to discuss how I can contribute to your ongoing success.<br><br> Could we arrange a time to talk in the next couple of weeks? I'll follow up next week if I haven't heard back.<br><br>Sincerely,<br><br>{{senderName}}</p>`,
+          },
+          {
+            id: 4,
+            subject: "Software Engineer Position Inquiry",
+            type: "Recruitment",
+            body: `<p>Hi {{firstName}},<br><br>I recently applied for the software engineer role at Blue Mist Company. With 15 years of experience in database management and software engineering, I believe I'm a strong fit for this position. You can view my profile here: [[profile link]]. I've followed your business social media page and appreciate the insights you share.<br><br>I'm available to discuss my experience and how it aligns with your needs on Monday, Wednesday, or Thursday from 12 p.m. to 4 p.m. EST over the next two weeks. You can reach me at {{email}} or 555.555.5555.<br><br>Looking forward to speaking with you.<br><br>{{senderName}}</p>`,
+          },
+          {
+            id: 5,
+            subject: "Inquiring About a Position at {{companyName}}",
+            type: "Recruitment",
+            body: `<p>Hi {{firstName}},<br><br>I'm {{senderName}}, currently working as a {{title}} at {{companyName}}. I'm interested in the [[role]] role at {{companyName}} and believe I can bring valuable [[value]] to your team.<br><br>I'd love to discuss this more in detail at your convenience. I am available [[your availability]] and can work around your schedule.<br><br>Thank you for considering me for this role.<br><br>Sincerely,<br><br>{{senderName}}</p>`,
+          },
+          {
+            id: 6,
+            subject: "Application for Junior Marketing Associate Role",
+            type: "Recruitment",
+            body: `<p>Hi {{firstName}},<br><br>I'm excited about the Junior Marketing Associate role at {{companyName}}, discovered on Indeed. As a recent graduate with a Bachelor of Arts in Marketing from NewYork Community College and internship experience, I believe I can contribute effectively to your team. Attached are my resume, cover letter, and marketing samples.<br><br>Let me know if you require further information.<br><br>Thank you for your time and consideration.<br><br>Sincerely, {{senderName}}</p>`,
+          },
+          {
+            id: 7,
+            subject: "Offering Content Services to {{companyName}}",
+            type: "Recruitment",
+            body: `<p>Hi {{firstName}},<br><br>I came across {{companyName}} and noticed your last blog update was a month ago. Are you planning to expand your content efforts? I specialize in creating engaging, SEO-optimized content and would love to contribute to your growth.<br><br>Here are some of my writing samples: [[links]]. I also have experience in eCommerce, particularly in Facebook Ads and digital marketing.<br><br>Let's talk about how I can support your content projects. If I&rsquo;m not reaching out to the right person, can you direct me to whom I should speak with?<br><br>Thanks and looking forward to the possibility of working together.<br><br>Cheers,<br><br>{{senderName}}</p>`,
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: 3,
+    title: "Networking",
+    category: [
+      {
+        id: 0,
+        categoryTitle: "Introduction",
+        templates: [
+          {
+            id: 0,
+            subject: "Job Position Interest Based on Strategy Development",
+            type: "Networking",
+            body: `<p>Hey {{firstName}},<br><br>I came across the {{title}} posting on {{website}} and wanted to share a strategy I've developed, which could be a best fit for {{companyName}}. My experience at [[previous company]], where I worked on [[XYZ project or product]] using [[JS, Ruby, HTML, etc]], led to significant outcomes including [[Results, # Downloads, # Signups, etc]]. Here&rsquo;s a link to a project example: [[link]]. I&rsquo;m excited about the possibility of bringing similar results to {{companyName}} and would love to discuss this in more detail.<br><br>When would be a good time for a chat this week?<br><br>Thanks,<br>{{senderName}}</p>`,
+          },
+          {
+            id: 1,
+            subject: "Director of Marketing Position Application",
+            type: "Networking",
+            body: `<p>Hi {{firstName}},<br><br>I recently discovered your Director of Marketing opening at Sawmill Marketing Firm (ref #8495) and am enthusiastic about the position. My extensive experience in both traditional and digital marketing aligns well with your needs. In my previous role, I led a marketing initiative that increased revenue by 30% in three months. I believe I can bring similar success to Sawmill Marketing Firm. Enclosed are my cover letter, resume, and certifications for your review. Feel welcome to reach out for any additional information.<br><br>Looking forward to the possibility of joining your team.<br><br>Sincerely,<br>{{senderName}}</p>`,
+          },
+          {
+            id: 2,
+            subject: "Seeking Connection for Service Provision",
+            type: "Networking",
+            body: `<p>Hi {{firstName}},<br><br>Are you in need of a [[service provider, e.g., copywriter]] to enhance your [[services, e.g., content at company website]]? I specialize in various services and hold relevant certifications. Here's a link to my portfolio: [[portfolioLink]].<br><br>Let's connect and discuss how I can contribute to your business. I'm available for a call to explore potential collaboration.<br><br>Warm regards,<br><br>{{senderName}}</p>`,
+          },
+          {
+            id: 3,
+            subject: "Senior Marketing Executive Position Inquiry",
+            type: "Networking",
+            body: `<p>Hi {{firstName}},<br><br>I'm {{senderName}}, and I'm interested in the senior marketing executive position at your company. I was impressed to learn about your agency's recent achievements and your commitment to empathetic leadership. With a shared passion for leading successful teams, I'd appreciate the chance to discuss how I can contribute to your ongoing success.<br><br>Could we arrange a time to talk in the next couple of weeks? I'll follow up next week if I haven't heard back.<br><br>Sincerely,<br><br>{{senderName}}</p>`,
+          },
+          {
+            id: 4,
+            subject: "Software Engineer Position Inquiry",
+            type: "Networking",
+            body: `<p>Hi {{firstName}},<br><br>I recently applied for the software engineer role at Blue Mist Company. With 15 years of experience in database management and software engineering, I believe I'm a strong fit for this position. You can view my profile here: {{profile link}}. I've followed your business social media page and appreciate the insights you share.<br><br>I'm available to discuss my experience and how it aligns with your needs on Monday, Wednesday, or Thursday from 12 p.m. to 4 p.m. EST over the next two weeks. You can reach me at {{email}} or 555.555.5555.<br><br>Looking forward to speaking with you.<br><br>{{senderName}}</p>`,
+          },
+          {
+            id: 5,
+            subject: "Inquiring About a Position at {{companyName}}",
+            type: "Networking",
+            body: `<p>Hi {{firstName}},<br><br>I'm {{senderName}}, currently working as a {{title}} at {{companyName}}. I'm interested in the [[position]] role at {{companyName}} and believe I can bring valuable [[value]] to your team.<br><br>I'd love to discuss this position more in detail at your convenience. I am available [[your availability]] and can work around your schedule.<br><br>Thank you for considering me for this role.<br><br>Sincerely,<br>{{senderName}}</p>`,
+          },
+          {
+            id: 6,
+            subject: "Application for Junior Marketing Associate Role",
+            type: "Networking",
+            body: `<p>Hi {{firstName}},<br><br>I'm excited about the Junior Marketing Associate role at DE Marketing Firm, listed on Indeed. As a recent graduate with a Bachelor of Arts in Marketing from New York Community College and internship experience, I believe I can contribute effectively to your team. Attached are my resume, cover letter, and marketing samples.<br><br>Kindly let me know if you require further information.<br><br>Thank you for your time and consideration.<br><br>Sincerely,<br>{{senderName}}</p>`,
+          },
+          {
+            id: 7,
+            subject: "Offering Content Services to {{companyName}}",
+            type: "Networking",
+            body: `<p>Hi {{firstName}},<br><br>I came across {{companyName}} and noticed your last blog update was a month ago. Are you planning to expand your content efforts? I specialize in creating engaging, SEO-optimized content and would love to contribute to your growth.<br><br>Here are some of my writing samples: [[links]]. I also have experience in eCommerce, particularly in Facebook Ads and digital marketing.<br><br>Let's talk about how I can support your content projects. If I&rsquo;m not reaching out to the right person, kindly direct me to whom I should speak with.<br><br>Thanks and looking forward to the possibility of working together.<br><br>Cheers,<br>{{senderName}}</p>`,
+          },
+        ],
+      },
+      {
+        id: 1,
+        categoryTitle: "Referral",
+        templates: [
+          {
+            id: 0,
+            subject: "Reaching Out via Mutual Contact",
+            type: "Networking",
+            body: `<p>Hi {{firstName}},<br><br>"I'm {{senderName}}, and [[mutual contact's name]] recommended that I connect with you. I run a business in the [[industry]], and I believe we could learn a lot from each other! I took a look at your site and was particularly impressed with [[specific aspect of their site]].<br><br>Would you be interested in meeting up for coffee or a video chat to exchange ideas? Feel at liberty to text me at [[your phone number]].<br><br>Best,"<br><br>{{senderName}}</p>`,
+          },
+          {
+            id: 1,
+            subject: "Ideas Sharing at an Upcoming Event",
+            type: "Networking",
+            body: `<p>Hey {{firstName}},<br><br>I&rsquo;m {{senderName}} from {{companyName}}. I see you&rsquo;re attending [[event name]] this [[event time]]. I have some interesting ideas about [[topic]] that I think you might find intriguing. Would you be available to chat during the event?<br><br>Regards,<br><br>{{senderName}}</p>`,
+          },
+          {
+            id: 2,
+            subject: "Celebrating Recent Success",
+            type: "Networking",
+            body: `<p>Hi {{firstName}},<br><br>Congratulations on your recent funding round! I read about it on [[news source]] and am excited about what this means for {{companyName}} in the [[industry]].<br><br>I'm {{senderName}} from {{companyName}}, where we specialize in [[your company's specialty]]. If there's anything we can assist with, don't hesitate to reach out.<br><br>Best,<br><br>{{senderName}}</p>`,
+          },
+          {
+            id: 3,
+            subject: "Connecting with a Fellow Entrepreneur",
+            type: "Networking",
+            body: `<p>Hello {{firstName}},<br><br>"I'm {{senderName}}, a fellow entrepreneur in the [[your business type]] field. I've been researching our industry and your business, {{companyName}}, really stood out. I admire [[specific admiration]].<br><br>Would you be available for a meeting or a call to exchange insights and experiences? My schedule is flexible, but here are some possible times: [[day/time]].<br><br>Looking forward to your response,"<br><br>{{senderName}}</p>`,
+          },
+          {
+            id: 4,
+            subject: "Introduction Between Two Professionals",
+            type: "Networking",
+            body: `<p>Hello [person 1][person 2],<br><br>I hope this email finds you well. [person 1], I wanted to introduce you to [person 2], the founder of Resume Worded. I've had the pleasure of working with him and can vouch for his expertise in career development.<br><br>[person 1], meet [person2], a seasoned investor at RW Ventures, with a keen eye for promising startups.<br><br>I believe a conversation between you two could be mutually beneficial. I'll let you take it from here to find a suitable time to connect.<br><br>Best,<br><br>{{senderName}}</p>`,
+          },
+          {
+            id: 5,
+            subject: "Offering Additional Resource for Content",
+            type: "Networking",
+            body: `<p>Hey {{firstName}},<br><br>I recently enjoyed reading your article on [[articleName]] and noticed you mentioned [[relatedTopic]]. As a [[position]] at {{companyName}}, I've created content that complements your article well.<br><br>You can find it here: [[linkToContent]]. If you find it helpful, a share or a comment would be greatly appreciated.<br><br>Thanks for your time,<br><br>{{senderName}}</p>`,
+          },
+          {
+            id: 6,
+            subject: "Request for Introduction",
+            type: "Networking",
+            body: `<p>Hi {{firstName}},<br><br>I'm {{senderName}}, currently working as a {{title}} at {{companyName}}. I'm very interested in opportunities at [[target company]], and I understand you might know someone there. Could you help facilitate a connection? I&rsquo;ve attached my resume for your reference. Feel free to cc me in any introductions.<br><br>Thank you so much,<br><br>{{senderName}}</p>`,
+          },
+          {
+            id: 7,
+            subject: "Introducing a Professional Contact",
+            type: "Networking",
+            body: `<p>Hi {{first_name}},<br><br>I hope things are thriving at {{companyName}}. I'd like to introduce you to [[person's name]], who has exceptional skills in [[relevant skills/industry]]. I believe [[person's name]]'s experience could be valuable to {{companyName}}.<br><br>I'll let you both coordinate a time to chat further.<br><br>Regards,<br><br>{{senderName}}</p>`,
+          },
+          {
+            id: 8,
+            subject: "Last Attempt to Connect",
+            type: "Networking",
+            body: `<p>Hey {{firstName}},<br><br>I've been trying to connect with you and wanted to reach out one last time.<br><br>Are you available for a quick call on [[proposedDateAndTime]]? I have some insights that could benefit {{companyName}}. Also, here are some resources I thought might interest you: [[listOfResources]].<br><br>Looking forward to hearing from you,<br><br>{{senderName}}</p>`,
+          },
+          {
+            id: 9,
+            subject: "Request to Chat about a Specific Topic",
+            type: "Networking",
+            body: `<p>Hi {{firstName}},<br><br>I'm {{senderName}} from {{companyName}}. I'm impressed with your work at [[company]] in the field of [[topic]]. I've been exploring innovative strategies in the same field and would love to chat with you about it. Do you have some time to discuss?<br><br>I'm available [[your availability]].<br><br>Best,<br><br>{{senderName}}</p>`,
+          },
+          {
+            id: 10,
+            subject: "Congratulating on a Milestone",
+            type: "Networking",
+            body: `<p>Hello {{firstName}},<br><br>I heard about [[companyName]]'s recent [[milestone]]. Celebrations! This is an impressive achievement in the [[industry]].<br><br>At {{companyName}}, we have expertise in [[area related to their milestone]] and have assisted businesses during similar phases. I'd be happy to discuss how we can support [[company]] further.<br><br>Are you available for a call to chat more about this?<br><br>Regards,<br>{{senderName}}</p>`,
+          },
+        ]
+      },
+    ],
+  },
+  {
+    id: 4,
+    title: "Marketing",
+    category: [
+      {
+        id: 0,
+        categoryTitle: "Partnership",
+        templates: [
+          {
+            id: 0,
+            subject: "Request for Article Contribution",
+            type: "Marketing",
+            body: `<p>Hi {{firstName}},<br><br>Thanks for connecting on LinkedIn. I'm impressed by your rapid career progression from a role to a director in just five years. Your approach of prioritizing your team, as evidenced in testimonials, is inspiring.<br><br>I'm writing an article on effective team leadership and would be honored to include your insights. Would you be willing to contribute?<br><br>Regards,<br><br>{{senderName}}</p>`,
+          },
+          {
+            id: 1,
+            subject: "Affiliate Partnership Proposal",
+            type: "Marketing",
+            body: `<p>Hello {{firstName}},<br><br>I came across {{companyName}} and believe it aligns well with our audience at {{senderName}}. We specialize in [briefly describe your company and audience]. Our top platforms are [Site 1] and [Site 2].<br><br>We'd love to review your product. Here's an example of a review we did: [link to review article]. If you could provide a sample, we can begin working on a feature.<br><br>Looking forward to collaborating.<br><br>{{senderName}}</p>`,
+          },
+          {
+            id: 2,
+            subject: "Feature Request for Success.ai's Blog",
+            type: "Marketing",
+            body: `<p>Hey {{firstName}},<br><br>I'm {{senderName}} from {{companyName}}. I'm compiling a guide on crafting excellent subject lines for cold emails and would love to feature [[company]]. If you have a successful subject line to share, kindly submit it via this form.<br><br>Your contribution will be highlighted in the guide with a link back to your site.<br><br>Any questions or if there's someone else at [[company]] to contact, kindly let me know.<br><br>Best,<br><br>{{senderName}}<br>- {{signature}}</p>`,
+          },
+          {
+            id: 3,
+            subject: "Guest Request for Podcast",
+            type: "Marketing",
+            body: `<p>Hey {{firstName}},<br><br>I'm a huge fan of your podcast, particularly enjoyed [episode] because [specific reason]. Your episodes are some of the finest out there, which is why I'd love to be a guest on your show.<br><br>I'm {{senderName}, [brief about you and link to your about page].<br><br>To acquire a feel for my podcast presence, here are some episodes I've been featured in: [Podcast links].<br><br>Thanks for the excellent content, and I eagerly await your next episode.<br><br>Cheers,<br><br>{{senderName}}</p>`,
+          },
+          {
+            id: 4,
+            subject: "Showcasing {{companyName}} to AppSumo's Audience",
+            type: "Marketing",
+            body: `<p>Hey {{firstName}},<br><br>I've been hearing outstanding things about {{companyName}} and wanted to reach out. At AppSumo, we're selecting unique products to feature in October to our audience of over 550K potential customers.<br><br>Your product seems like an excellent fit for our users. Here's more info about our reach and previous collaborations: {{website}}<br><br>If you're interested, kindly email me by the 30th, and we'll set things in motion.<br><br>Best,<br><br>{{senderName}}</p>
+            `,
+          },
+        ],
+      },
+      {
+        id: 1,
+        categoryTitle: "Influencer Collaboration",
+        templates: [
+          {
+            id: 0,
+            subject: "Feature Request for Conversion Sciences Article",
+            type: "Marketing",
+            body: `<p>Hello {{firstName}},<br><br>I'm {{senderName}}, reaching out on behalf of [[referral's name]] from [[referral's company]]. You&rsquo;ve been chosen as a contributor for an article about top split-testing tools.<br><br>Could you kindly share your insights on these questions:<br><br>1. What are your favorite AB testing tools, apart from the mainstream options?<br>2. What standout features do they provide?<br>3. To whom would you recommend these tools?<br><br>We're excited to feature your expert opinion.<br><br>Thanks,<br>{{senderName}}</p>`,
+          },
+          {
+            id: 1,
+            subject: "Request for Opinion on Content",
+            type: "Marketing",
+            body: `<p>Hey {{firstName}},<br><br>I'm {{senderName}}, a [[position]] at {{companyName}}. I've been inspired by your work, especially your insights on [[specific reference]].<br><br>I've recently written an article titled '{{title}}' and have referenced your work. Here's the link: [[link to article]]. I'd really value your opinion on it, and if it aligns with your expertise, perhaps a share or comment would be appreciated.<br><br>Best,<br><br>{{senderName}}</p>`,
+          },
+          {
+            id: 2,
+            subject: "Expressing Admiration and Seeking Feedback",
+            type: "Marketing",
+            body: `<p>Hey {{firstName}},<br><br>I'm a big fan of your work, especially your take on [[specific work/reference]]. I&rsquo;m {{senderName}} and I&rsquo;m about to publish a post on [[topic]] next week. Given your expertise in this area, I thought it might interest you.<br><br>Would you consider reviewing it and providing feedback? I can send you the link once it&rsquo;s live.<br><br>Thanks,<br><br>{{senderName}}</p>`,
+          },
+          {
+            id: 3,
+            subject: "Request for Quote in Blog Feature",
+            type: "Marketing",
+            body: `<p>Hey {{firstName}},<br><br>I have been impressed with what you have been doing at [[company]]. I'm {{senderName}}, working on a fresh blog piece about [[topic]] and would love to feature your perspective. The post will be on my blog [[optional - blog details]].<br><br>Could you answer this question in a few sentences for inclusion in the article?<br><br>[[Relevant question/challenge]]<br><br>I look forward to your insights.<br><br>{{senderName}}</p>`,
+          },
+          {
+            id: 4,
+            subject: "Review Request for Product/Service",
+            type: "Marketing",
+            body: `<p>Hi {{first_name}},<br><br>I'm {{senderName}} from {{companyName}}. I've been following your success at [[company]] and am impressed by your achievements.<br><br>We have a [[product/service]] that could interest your audience. Would you consider reviewing it? I can provide a sample for your evaluation, plus additional ones for a promotion to your audience.<br><br>Eager to hear from you,<br><br>{{senderName}}</p>`,
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: 5,
+    title: "SEO",
+    category: [
+      {
+        id: 0,
+        categoryTitle: "Link Building",
+        templates: [
+          {
+            id: 0,
+            subject: "Collaboration Opportunity",
+            type: "SEO",
+            body: `<p>Hi {{firstName}},<br><br>I'm {{senderName}}, from {{companyName}}. We both focus on B2B Lead Generation and I see potential in collaborating. Our philosophy is about teamwork and enhancing content quality.<br><br>Would you consider:<br><br>- Backlink exchanges<br>- Guest blogging (both ways)<br>- Other collaborative ideas<br><br>Let me know your thoughts!<br><br>Best,<br><br>{{senderName}}</p>`,
+          },
+          {
+            id: 1,
+            subject: "Broken Link Notification and Article Suggestion",
+            type: "SEO",
+            body: `<p>Hi {{firstName}},<br><br>I noticed a broken link in your article '[[article_title]]' (specifically in the section about [[describe_broken_link]]). Our team at {{companyName}} has a relevant article on [[topic]], which could be a helpful replacement for that link.<br><br>Best,<br><br>{{senderName}}</p>`,
+          },
+          {
+            id: 2,
+            subject: "Blog Feature Inquiry",
+            type: "SEO",
+            body: `<p>Hi {{firstName}},<br><br>I came across your article on [[article_URL]] and wanted to explore featuring our blog [[your_blog_URL]] in it. Could you share the criteria for including external blogs or resources?<br><br>I'm receptive to any reciprocal actions that could benefit you too.<br><br>Looking forward to your response,<br><br>{{senderName}}</p>`,
+          },
+          {
+            id: 3,
+            subject: "Backlink Exchange Proposal",
+            type: "SEO",
+            body: `<p>Hi {{firstName}},<br><br>I noticed your article '[[referring_page_url]]' includes some outdated lead generation tips. I&rsquo;ve written a more current article on this topic: [[your_article_url]]. It provides up-to-date strategies and could enhance your content.<br><br>In exchange, we're providing a time-sensitive complimentary entry to our service at {{companyName}}.<br><br>Let me know if this interests you,<br><br>{{senderName}}</p>`,
+          },
+          {
+            id: 4,
+            subject: "Offering Testimonial for Product/Service",
+            type: "SEO",
+            body: `<p>Hey {{firstName}},<br><br>I've been impressed with [[your_product/service]] and noticed it's a favorite among our audience at {{companyName}} too. We&rsquo;ve been sending approximately [[X_number]] visitors to your site each month.<br><br>I noticed you showcase testimonials. I&rsquo;d be happy to provide one for [[your_product/service]].<br><br>Best of Luck,<br><br>{{senderName}}</p>`,
+          },
+          {
+            id: 5,
+            subject: "Request for Blog Link in Meditation Article",
+            type: "SEO",
+            body: `<p>Namaste {{firstName}},<br><br>I'm {{senderName}} from {{companyName}}, a site about wellbeing. I enjoyed your page about meditation at [[their_url]]. We&rsquo;ve published a guide on meditation journals that could complement your content.<br><br>Here's the link: [[your_url]]. If you link to it, I&rsquo;ll promote your blogs to my social media followers in return.<br><br>Peace out,<br><br>{{senderName}}</p>`,
+          },
+          {
+            id: 6,
+            subject: "Content Link Exchange Request",
+            type: "SEO",
+            body: `<p>Hey {{firstName}},<br><br>Your blog post [[referring_page_url]] links to an outdated article. We've recently published a more thorough and current piece on [[your_blog_topic]]: [[your_article_url]].<br><br>If you find our content useful, perhaps a link exchange would benefit both of us?<br><br>Thanks,<br><br>{{senderName}}</p>`,
+          },
+          {
+            id: 7,
+            subject: "Sharing Newly Created Content",
+            type: "SEO",
+            body: `<p>Hey {{firstName}},<br><br>I recently published a [[content_type]] on [[topic]] and included a link to your {{website}}. If you find the guide valuable, feel free to share it with your subscribers or link back.<br><br>Keep up the outstanding work!<br><br>Best,<br><br>{{senderName}}</p>`,
+          },
+          {
+            id: 8,
+            subject: "Sustainable Living Article Link Request",
+            type: "SEO",
+            body: `<p>Hi {{firstName}},<br><br>I'm {{senderName}} from {{website}}, focusing on sustainable living. I read your article [[their_article_url]] and saw you reference [[external_guide_url]]. We've recently published an in-depth guide on composting with useful infographics.<br><br>If it fits your content, adding a link to our guide would help spread awareness.<br><br>Here's the link: [[your_composting_guide_url]].<br><br>Thanks for considering!<br><br>{{senderName}}</p>`,
+          },
+          {
+            id: 9,
+            subject: "Request for Link Addition",
+            type: "SEO",
+            body: `<p>Hi {{firstName}},<br><br>I noticed {{companyName}} was mentioned in your recent article &ndash; thank you for that. I particularly liked [[specific_detail_about_the_article]].<br><br>Would you be able to add a link to the mention? It would be greatly appreciated. If there's anything I can help you with in return, do let me know.<br><br>Best,<br><br>{{senderName}}</p>`,
+          },
+          {
+            id: 10,
+            subject: "Outreach for Updated Article Reference",
+            type: "SEO",
+            body: `<p>Hi {{firstName}},<br><br>I'm {{senderName}} from {{companyName}}, focusing on advice for expecting and recent parents. I came across your article on [[topic]] and noticed it references an outdated article from 2013.<br><br>We&rsquo;ve recently updated our research on this topic and have more current data that might be of interest to your readers.<br><br>Here&rsquo;s the link: {{website}}.<br><br>What are your thoughts?<br><br>Take care,<br><br>{{senderName}}</p>`,
+          },
+          {
+            id: 11,
+            subject: "Request for Linking to Website",
+            type: "SEO",
+            body: `<p>Hi {{firstName}},<br><br>Thanks for mentioning [[brand/product]] in your article. We really appreciate it!<br><br>I noticed we weren't linked in the article. Could you add a link to our site? Here's a quick link for your convenience: [[link_to_homepage/product_page]].<br><br>If you need any additional information about [[brand/product]], I'm more than happy to provide it.<br><br>Thanks again!<br><br>{{signature}}</p>`,
+          },
+          {
+            id: 12,
+            subject: "Promotion of Relevant Article",
+            type: "SEO",
+            body: `<p>Hey {{firstName}},<br><br>If you're as interested in SaaS industry trends as I am, you might find my recent article about AppSumo's email marketing strategy compelling.<br><br>Here's the link: [[your_article_url]].<br><br>Noah Kagan had some thoughts on it too: [[screenshot_proof]].<br><br>If it resonates with you, feel free to share or backlink.<br><br>Cheers,<br><br>{{senderName}}</p>`,
+          },
+          {
+            id: 13,
+            subject: "Article Link Exchange Proposal",
+            type: "SEO",
+            body: `<p>Hi {{firstName}},<br><br>I'm {{senderName}} from {{companyName}}, where I write about blogging and marketing. Reading your article at [[their_article_url]], I noticed a link to an article that lacks some key blogging fundamentals.<br><br>I&rsquo;ve covered these in detail in my guide: [[your_guide_url]]. It might be a valuable addition to your content.<br><br>If it fits, kindly consider sharing my link.<br><br>Best,<br><br>{{senderName}}</p>`,
+          },
+          {
+            id: 14,
+            subject: "Outreach for Replacing Broken Link",
+            type: "SEO",
+            body: `<p>Hi {{firstName}},<br><br>I found that one of your articles links to content on {{website}} that no longer exists. Would you consider replacing that link?<br><br>I have a current article on {{website}} about [[topic]]: [[your_article_url]].<br><br>I'd appreciate the link update. Let me know if you need more information.<br><br>Best,<br><br>{{senderName}}</p>`,
+          },
+          {
+            id: 15,
+            subject: "Request for Linking to Similar Content",
+            type: "SEO",
+            body: `<p>Hey {{firstName}},<br><br>I enjoyed your article on [[article_name]]. I noticed you mentioned [[similar_article]] and had an interesting take on it.<br><br>I'm {{senderName}}, a {{title}} at {{companyName}}, and I've written a similar piece: [[your_article_url]]. If it's useful to your audience, a share or comment would be appreciated.<br><br>Thanks for your time,<br><br>{{senderName}}</p>`,
+          },
+          {
+            id: 16,
+            subject: "Proposal for Content Collaboration",
+            type: "SEO",
+            body: `<p>Hey {{firstName}},<br><br>{{senderName}} here from {{companyName}}. I'm reaching out about a potential collaboration between our two companies.<br><br>We're interested in mentioning your post in our articles and would appreciate a backlink in return. We have various ways to reciprocate the favor.<br><br>Let me know if you're interested!<br><br>Cheers,<br><br>{{senderName}}</p>`,
+          },
+          {
+            id: 17,
+            subject: "Feedback Request on Upcoming Post",
+            type: "SEO",
+            body: `<p>Hey {{firstName}},<br><br>Big fan of your work, especially [[link_to_recent_post]].<br><br>I'm {{senderName}}, and I'm about to publish a post on [[topic]]. Given your expertise, I'd value your feedback.<br><br>Can I send you the link once it's live?<br><br>Thanks,<br>{{senderName}}</p>`,
+          },
+        ],
+      },
+      {
+        id: 1,
+        categoryTitle: "Guest Post",
+        templates: [
+          {
+            id: 0,
+            subject: "Guest Post Inquiry: Bringing Fresh Perspectives",
+            type: "SEO",
+            body: `<p>Hi {{firstName}},<br><br>I'm {{senderName}} from {{companyName}}, and I've noticed your recent guest posts in the [[target]] niche. Are you still accepting guest contributions?<br><br>Over the past year, I've written extensively for our industry's authority sites. Here's a glimpse of my content and its impact:<br><br>- [[Article 1 | Search Ranking]]<br>- [[Article 2 | Search Ranking]]<br>- [[Article 3 | Search Ranking]]<br><br>My content focuses on in-depth research and tends to perform well in search results. I'd love to pitch some guest post ideas for your site.<br><br>Looking forward to collaborating,<br><br>{{senderName}}</p>`,
+          },
+          {
+            id: 1,
+            subject: "Partnership Opportunity: Elevating Content Together",
+            type: "SEO",
+            body: `<p>Hi {{firstName}} {{lastName}},<br><br>I'm {{senderName}} from {{companyName}}. I've been impressed with the resources on your site, especially since we cater to similar audiences. Our product could be a suitable fit for your content.<br><br>Would you be interested in a partnership? Options include:<br><br>- High-quality guest posts from our side<br>- Sponsored articles about Renderforest<br>- Other collaboration ideas you might have<br><br>If you're not the right contact for this, could you kindly direct me to the appropriate person?<br><br>Thanks,<br><br>{{senderName}}</p>`,
+          },
+          {
+            id: 2,
+            subject: "Collaborative Blogging: Enhancing Online Content",
+            type: "SEO",
+            body: `<p>Hi {{firstName}},<br><br>I'm {{senderName}}, Director of Growth Content at Dialpad. Your blog has caught my eye, particularly the article on [[article_topic]].<br><br>I'd love to contribute and explore ways to work together, such as:<br>- Sharing each other's content<br>- Considering mutual contributions<br>- Collaborating with my content partners<br><br>For a taste of my writing style, here are some of my recent works:<br>- [[examples_of_recent_work]]<br><br>Let me know your thoughts.<br><br>Regards,<br><br>{{senderName}}</p>`,
+          },
+          {
+            id: 3,
+            subject: "Mastering Link Building: A Guide for Your Audience",
+            type: "SEO",
+            body: `<p>Hi {{firstName}},<br><br>Did you know that 41% of marketers find link building challenging? I specialize in this area and would love to write an article for your site covering the basics of link building.<br><br>I believe this guide could be highly beneficial for your audience. If you're interested, I'm happy to provide more details.<br><br>Best wishes,<br><br>{{senderName}}</p>`,
+          },
+          {
+            id: 4,
+            subject: "Guest Post Proposal: Insightful Content for Your Site",
+            type: "SEO",
+            body: `<p>Hi {{firstName}},<br><br>I'm {{your_name}}, the {{position}} at {{your_company}}, a leader in proposal platforms. I'm reaching out to see if you're accepting guest posts.<br><br>I write for sites like {{site_1}} and {{site_2}} and would love to contribute to {{companyName}}. If you have any editorial or keyword focuses for the quarter, I&rsquo;m eager to align my content with them.<br><br>Thanks,<br><br>{{senderName}}</p>`,
+          },
+          {
+            id: 5,
+            subject: "Adapting PPC Strategies in Pandemic Times: A Useful Guide",
+            type: "SEO",
+            body: `<p>Hi {{firstName}}!<br><br>I'm {{senderName}}, an avid marketer and writer. I&rsquo;ve crafted an article for {{companyName}} on adjusting PPC strategies during COVID-19, which might be a valuable resource for your readers.<br><br>I know guest post applications are common, but I believe this article could truly benefit your audience. Here&rsquo;s the link: {{article_link}}.<br><br>Let me know if it interests you.<br><br>Thanks,<br><br>{{senderName}}</p>`,
+          },
+          {
+            id: 6,
+            subject: "Seeking Guest Post Opportunity: Expert Insights for Your Readers",
+            type: "SEO",
+            body: `<p>Hey {{firstName}},<br><br>I'm a fan of {{companyName}}, particularly {{specific_compliment}}. I'm {{your_name}}, a {{title}} at {{your_company}}, and I'd love to guest post on your blog. My expertise lies in {{list_of_expertise}}.<br><br>Here are some of my writing samples for reference:<br>- {{List_of_writing_samples}}<br><br>Looking forward to potentially working together!<br><br>Best,<br>{{senderName}}</p>`,
+          },
+          {
+            id: 7,
+            subject: "Content Collaboration Request: Let's Share Knowledge",
+            type: "SEO",
+            body: `<p>Hey {{firstName}},<br><br>I'm {{senderName}} from {{companyName}}. I've enjoyed your posts on {{topic}} and have a few ideas that could fit well on your blog. Here are some topics I had in mind:<br><br>- {{Topic_A}}<br>- {{Topic_B}}<br>- {{Topic_C}}<br><br>Would any of these be a good match for your site?<br><br>Thanks in advance!<br><br>{{senderName}}</p>`,
+          },
+          {
+            id: 8,
+            subject: "Exploring a Content Partnership: Mutual Benefits Await",
+            type: "SEO",
+            body: `<p>Hi {{firstName}},<br><br>My name is {{your_name}} from {{your_company}}. I recently came across an article on LinkedIn and thought about a content partnership with {{company}}.<br><br>I'd love to write an article for your blog on {{topic}}, with detailed insights. In return, I'm willing to support your goals in any way I can.<br><br>Are you interested in this collaboration?<br><br>Best regards,<br><br>{{senderName}}</p>`,
+          },
+          {
+            id: 9,
+            subject: "Guest Post Offer: Enhancing Your Blog's Value",
+            type: "SEO",
+            body: `<p>Hello {{firstName}},<br><br>I'm {{senderName}} from {{companyName}}, keen to write a guest post for your blog. My expertise lies in {{title}}, and I assure a quick turnaround with minimal editorial needs.<br><br>You can explore my recent work here: {{list_of_recent_posts}}.<br><br>Let me know if you accept guest contributions and if my expertise can add value to your blog.<br><br>Thanks,<br><br>{{senderName}}</p>`,
+          },
+          {
+            id: 10,
+            subject: "Valuable Insights for Your Audience",
+            type: "SEO",
+            body: `<p>Hi {{firstName}},<br><br>I noticed some of the excellent articles on {{website}} covering {{site's niche}} topics. As an avid reader and industry enthusiast, I have a few ideas to share that I think your audience would benefit from.<br><br>Specifically, topics around {{idea1}} and {{idea2}} seem to resonate based on what's worked well for other similar publications. I have experience writing about these concepts for sites like {{example site}}.<br><br>To give you a sense of my approach, attached is a sample guest post I authored for {{sample site}} on {{sample post topic}}. Let me know if you feel this writing style would align well with {{site}}.<br><br>If these ideas seem like a potential fit, I'd be happy to draft up a post for your consideration. Relevant, engaging content is vital for any publication, so I'm excited about the prospect of potentially contributing. Looking forward to hearing your thoughts!<br><br>Best,<br>{{senderName}}</p>`,
+          },
+        ],
+      },
+    ],
+  },
+];
+
+export default async function seedTemplates(reinsert = false) {
+  try {
+    if (reinsert) await Template.deleteMany({});
+    const count = await Template.countDocuments();
+    if (count === 0) {
+      await Template.insertMany(newTemplates);
+      // console.log("Templates successfully seeded");
+    }    
+  } catch (err) {
+    // console.error('Error seeding templates:', err);
+    rollbar.error('Error seeding templates:', err);
+  }
+}

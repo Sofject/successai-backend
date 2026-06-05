@@ -1,0 +1,63 @@
+services:
+  app:
+    container_name: successai-backend-c
+    image: successai/backend:latest
+    build: .
+    volumes:
+      - .:/app
+      - /app/node_modules
+    ports:
+      - "3300:3300"
+      - "3301:3301" 
+    environment:
+      - MONGODB_URI=${DB_URL}
+      - REDIS_URL="redis://redis:${REDIS_PORT}"
+    depends_on:
+      - mongo
+      - redis
+      - leadfinder-redis
+      - emailengine
+
+  mongo:
+    container_name: success-mongo
+    image: mongo:7.0.12
+    ports:
+      - "27017:27017"
+    volumes:
+      - success-mongo-data:/data/db
+  redis:
+    container_name: success-redis
+    image: redis:7.2.5
+    ports:
+      - "6379:${REDIS_PORT}"
+    volumes:
+      - success-redis-data:/data
+  leadfinder-redis:
+    container_name: success-leadfinder-redis
+    image: redis:7.2.5
+    ports:
+      - "6378:${LEADFINDER_REDIS_PORT}"
+    volumes:
+      - success-leadfinder-redis-data:/data
+  emailengine:
+    container_name: success-emailengine
+    image: postalsys/emailengine:v2.46
+    ports:
+      - "4000:3000"
+    depends_on:
+      - redis
+    environment:
+      EENGINE_REDIS: "redis://host.docker.internal:${REDIS_PORT}/2"
+      EENGINE_SECRET: ${EENGINE_SECRET}
+      EENGINE_SETTINGS: ${EENGINE_SETTINGS}
+      EENGINE_WORKERS: ${EENGINE_WORKERS}
+      EENGINE_CONNECTION_SETUP_DELAY: ${EENGINE_CONNECTION_SETUP_DELAY}
+      EENGINE_WORKERS_WEBHOOKS: ${EENGINE_WORKERS_WEBHOOKS}
+      EENGINE_NOTIFY_QC: ${EENGINE_NOTIFY_QC}
+      EENGINE_LOG_LEVEL: ${EENGINE_LOG_LEVEL}
+      EENGINE_WORKERS_SUBMIT: ${EENGINE_WORKERS_SUBMIT}
+      EENGINE_SUBMIT_QC: ${EENGINE_SUBMIT_QC}
+volumes:
+  success-mongo-data:
+  success-redis-data:
+  success-leadfinder-redis-data:

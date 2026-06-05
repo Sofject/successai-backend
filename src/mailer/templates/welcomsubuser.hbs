@@ -1,0 +1,108 @@
+<html>
+  <head>
+    <meta content="text/html; charset=utf-8" http-equiv="Content-Type" />
+    <meta name="viewport" content="width=device-width" />
+    <meta name="format-detection" content="telephone=no" />
+    <style>
+      body {
+        margin: 0;
+        padding: 20px;
+        background-color: #f9f9f9;
+        font-family: Helvetica, Arial, sans-serif;
+      }
+      img {
+        max-width: 100%;
+      }
+      table {
+        border-collapse: separate;
+        table-layout: fixed;
+      }
+      .main-td {
+        padding: 40px 60px;
+        border: 1px solid #dddddd;
+        border-radius: 2px;
+        box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+      }
+      .content-td {
+        font-size: 15px;
+        line-height: 22px;
+        color: {{primaryTextColor}};
+      }
+      .intercom-container td {
+        background-color: {{mainColor}};
+        padding: 12px 35px;
+        border-radius: 3px;
+      }
+      .intercom-h2b-button {
+        color: {{contrastTextColor}};
+        font-weight: bold;
+        text-decoration: none;
+        font-size: 14px;
+      }
+    </style>
+  </head>
+
+  <body>
+    <table align="center" width="595" bgcolor="white" class="main">
+      <tr>
+        <td class="main-td">
+
+          <table width="100%" class="header">
+            <tr>
+              <td class="logo">
+                <img src="{{companyLogo}}" style="padding: 15px 0 30px;" />
+              </td>
+            </tr>
+          </table>
+
+          <table width="100%" class="content">
+            <tr>
+              <td class="content-td">
+
+                <p>Hello {{userName}},</p>
+
+                <p>
+                  Welcome to {{companyName}}! You have been successfully added as a
+                  user to the {{partnerName}}.
+                </p>
+
+                <h2>Your Account Details</h2>
+                <p><strong>Name:</strong> {{userName}}</p>
+                <p><strong>Email:</strong> {{email}}</p>
+                <p><strong>Registered At:</strong> {{registeredDate}}</p>
+                <p><strong>Domain:</strong> {{domain}}</p>
+
+                <table class="intercom-container" align="center">
+                  <tr>
+                    <td>
+                      <a
+                        class="intercom-h2b-button"
+                        target="_blank"
+                        href="{{dashboardLink}}"
+                      >
+                        Get Started
+                      </a>
+                    </td>
+                  </tr>
+                </table>
+
+                <p>
+                  If you have any questions or need assistance, feel free to
+                  reach out to us anytime.
+                </p>
+
+                <p>
+                  Regards,<br />
+                  <a href="mailto:{{supportEmail}}" style="color: {{mainColor}};">
+                    {{supportEmail}}
+                  </a> Team
+                </p>
+
+              </td>
+            </tr>
+          </table>
+        </td>
+      </tr>
+    </table>
+  </body>
+</html>

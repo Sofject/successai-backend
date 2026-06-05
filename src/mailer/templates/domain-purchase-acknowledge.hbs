@@ -1,0 +1,116 @@
+<html>
+  <head>
+    <meta content="text/html; charset=utf-8" http-equiv="Content-Type" />
+    <meta name="viewport" content="width=device-width" />
+    <meta name="format-detection" content="telephone=no" />
+    <style>
+      body {
+        margin: 0;
+        padding: 20px;
+        background-color: #f9f9f9;
+        font-family: Helvetica, Arial, sans-serif;
+      }
+      img {
+        max-width: 100%;
+      }
+      table {
+        border-collapse: separate;
+        table-layout: fixed;
+      }
+      .main-td {
+        padding: 40px 60px;
+        border: 1px solid #dddddd;
+        border-radius: 2px;
+        box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+      }
+      .content-td {
+        font-size: 15px;
+        line-height: 22px;
+        color: {{primaryTextColor}};
+      }
+      .button-container td {
+        background-color: {{mainColor}};
+        padding: 12px 35px;
+        border-radius: 3px;
+      }
+      .button-link {
+        color: {{contrastTextColor}};
+        font-weight: bold;
+        text-decoration: none;
+        font-size: 14px;
+      }
+    </style>
+  </head>
+
+  <body>
+    <table align="center" width="595" bgcolor="white">
+      <tr>
+        <td class="main-td">
+
+          <table width="100%">
+            <tr>
+              <td>
+                <img src="{{companyLogo}}" style="padding: 15px 0 30px;" />
+              </td>
+            </tr>
+          </table>
+
+          <table width="100%">
+            <tr>
+              <td class="content-td">
+
+                <p style="margin: 0 0 16px 0;">Hello {{partnerName}},</p>
+
+                <p style="margin: 0 0 16px 0;">
+                  This is to confirm that a domain purchase has been made on {{companyName}}.
+                </p>
+                {{#if userEmail}}
+                <p style="margin: 0 0 20px 0;">
+                  <strong>Purchased by:</strong> {{userName}} ({{userEmail}})
+                </p>
+                {{/if}}
+
+                <h2 style="margin: 0 0 12px 0; font-size: 16px;">Domain Purchase Details</h2>
+
+                <p style="margin: 0 0 8px 0;"><strong>Purchase Date:</strong> {{purchaseDate}}</p>
+                <p style="margin: 0 0 8px 0;"><strong>Billing Cycle:</strong> {{billingCycle}}</p>
+                <p style="margin: 0 0 16px 0;"><strong>Amount:</strong> {{amount}} {{currency}}</p>
+
+                {{#if domainsList}}
+                <h3 style="margin: 20px 0 12px 0; font-size: 15px;">Domains &amp; Mailboxes</h3>
+                {{#each domainsList}}
+                <p style="margin: 0 0 4px 0; font-weight: bold;">Domain: {{this.domainName}}</p>
+                {{#if this.mailboxes}}
+                <p style="margin: 0 0 4px 0; padding-left: 12px;">Mailboxes:</p>
+                <ul style="margin: 0 0 16px 0; padding-left: 28px;">
+                  {{#each this.mailboxes}}
+                  <li style="margin-bottom: 4px;">{{this.email}}{{#if this.firstName}} ({{this.firstName}}{{#if this.lastName}} {{this.lastName}}{{/if}}){{else}}{{#if this.lastName}} ({{this.lastName}}){{/if}}{{/if}}</li>
+                  {{/each}}
+                </ul>
+                {{else}}
+                <p style="margin: 0 0 16px 0; padding-left: 12px;">No mailboxes</p>
+                {{/if}}
+                {{/each}}
+                {{else}}
+                <p style="margin: 0 0 16px 0;"><strong>Domain Name:</strong> {{domainName}}</p>
+                {{/if}}
+
+                <p style="margin: 0 0 16px 0;">
+                  If you have any questions or need assistance, feel free to contact our support team anytime.
+                </p>
+
+                <p style="margin: 0 0 0 0;">
+                  Regards,<br />
+                  {{companyName}} Team<br />
+                  <a href="mailto:{{supportEmail}}" style="color: {{mainColor}};">{{supportEmail}}</a>
+                </p>
+
+              </td>
+            </tr>
+          </table>
+
+        </td>
+      </tr>
+    </table>
+  </body>
+</html>
