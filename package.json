@@ -11,7 +11,7 @@
   },
   "engine-strict": "true",
   "scripts": {
-    "start_prod": "NEW_RELIC_APP_NAME='SuccessAI Prod' NEW_RELIC_LICENSE_KEY=9f1e8b78325fcb11965b240e81903162FFFFNRAL node -r newrelic src/app.js",
+    "start_prod": "NEW_RELIC_APP_NAME='SuccessAI Prod' node -r newrelic src/app.js",
     "start": "node src/app.js",
     "start:lead": "node src/workers/leadMain.js",
     "start:campaign": "node src/workers/campaignMain.js",
